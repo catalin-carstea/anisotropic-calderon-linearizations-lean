@@ -1,6 +1,8 @@
 # Proof guide
 
-[`Solution.lean`](../Solution.lean) contains the three released theorem statements and proofs. The definitions of the geometry, magnetic Cauchy data, and weak metric gauge are in [Geometry](../Proof/LocalCalderon/Geometry.lean), [Magnetic](../Proof/LocalCalderon/Magnetic.lean), and [Tensor](../Proof/LocalCalderon/Tensor.lean). The [mathematical expansion](EXPANSION.md) describes the selected statements and their conventions.
+The three theorem types use the Mathlib-only definitions. The proved theorems follow from the original proofs by the checked equivalences. [Theorem types](../MathlibOnly/Statements.lean) · [Proof wrappers](../MathlibOnly/Results.lean) · [Equivalence proofs](../MathlibOnly/Equivalence.lean)
+
+[`Solution.lean`](../Solution.lean) contains the original Leanflow theorem statements and proofs. The definitions of the geometry, magnetic Cauchy data, and weak metric gauge are in [Geometry](../Proof/LocalCalderon/Geometry.lean), [Magnetic](../Proof/LocalCalderon/Magnetic.lean), and [Tensor](../Proof/LocalCalderon/Tensor.lean). The [mathematical expansion](EXPANSION.md) describes the selected statements and their conventions.
 
 ## Theorem 1.1 · From local Cauchy data to a global gauge
 

@@ -1,6 +1,6 @@
 name = "anisotropic_calderon_linearizations_lean"
 version = "0.1.0"
-defaultTargets = ["Consumer"]
+defaultTargets = ["Consumer", "MathlibOnly"]
 allowNonModules = true
 
 [[require]]
@@ -23,3 +23,8 @@ name = "Solution"
 
 [[lean_lib]]
 name = "Consumer"
+
+[[lean_lib]]
+name = "MathlibOnly"
+roots = []
+globs = ["MathlibOnly.*"]
