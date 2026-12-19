@@ -1,0 +1,3205 @@
+\documentclass[12pt,final]{amsart}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[unicode,colorlinks=true,linkcolor=Red,citecolor=Green,urlcolor=black]{hyperref}
+\hypersetup{pdftitle={The anisotropic Calderón problem and its linearizations from local boundary measurements},
+ pdfauthor={Cătălin I. Cârstea, Ali Feizmohammadi, Katya Krupchyk and Gunther Uhlmann},
+ pdfsubject={Local boundary measurements on Riemannian manifolds},
+ pdfkeywords={Calderon problem, magnetic potentials, partial data, linearization, mixed Green kernels}}
+\urlstyle{same}
+\setlength{\textheight}{8.50in}
+\setlength{\oddsidemargin}{0.00in}
+\setlength{\evensidemargin}{0.00in}
+\setlength{\textwidth}{6.08in}
+\setlength{\topmargin}{0.00in}
+\setlength{\headheight}{0.18in}
+\setlength{\marginparwidth}{1.0in}
+\setlength{\abovedisplayskip}{0.2in}
+\setlength{\belowdisplayskip}{0.2in}
+\setlength{\parskip}{0pt plus 1pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{convention}{Remark}
+\def\p{\partial}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Hess}{\operatorname{Hess}}
+
+\newcommand{\RR}{\mathscr R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Del}{\delta_{\diag}}
+\newcommand{\Lt}{\mathrm t}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cx}{\mathbb C^\times}
+\title[The anisotropic Calder\'on problem and its linearizations]{The anisotropic Calder\'on problem and its linearizations from local boundary measurements}
+
+\author[C\^arstea]{C\u{a}t\u{a}lin I. C\^arstea}
+\address{Department of Applied Mathematics, National Yang Ming Chiao Tung University, 1001 Ta Hsueh Road, Hsinchu 30050, Taiwan}
+\email{\href{mailto:carstea@nycu.edu.tw}{carstea@nycu.edu.tw}}
+\author[Feizmohammadi]{Ali Feizmohammadi}
+\address{Department of Mathematics, University of Toronto, Bahen Centre, 40 St. George St., Toronto, Ontario, Canada, M5S 2E4}
+\email{\href{mailto:ali.feizmohammadi@utoronto.ca}{ali.feizmohammadi@utoronto.ca}}
+\author[Krupchyk]{Katya Krupchyk}
+\address{Department of Mathematics, University of California, Irvine, California, USA}
+\email{\href{mailto:katya.krupchyk@uci.edu}{katya.krupchyk@uci.edu}}
+\author[Uhlmann]{Gunther Uhlmann}
+\address{Department of Mathematics, University of Washington, Seattle, Washington, USA}
+\email{\href{mailto:guhlmann@uw.edu}{guhlmann@uw.edu}}
+\date{}
+\begin{document}
+
+\begin{abstract}
+We consider the inverse boundary problem for the magnetic
+Schr\"odinger equation on a smooth compact connected Riemannian
+manifold with smooth nonempty boundary. In dimension at least
+three we prove that the Cauchy data on an arbitrary nonempty
+open subset of the boundary determine the manifold, the metric
+and the smooth complex-valued magnetic and electric potentials
+up to the natural gauge invariances. In the same dimensions
+we characterize the $L^2$ kernel of the linearization of the
+Laplace--Beltrami problem with respect to the metric. In dimension at least two we prove that the linear span
+of products of solutions is dense in $L^2(M)$,
+which gives injectivity of the linearization with respect to the
+electric potential whenever the Dirichlet-to-Neumann map is defined.
+We reduce all three problems to a single local theorem for
+mixed Green kernels. We adapt the continuation argument
+developed in \cite{OAI,OAIunit}. Our main observation is
+that the convexity of the distance function used to continue a
+mixed Green kernel also yields a direct $L^2$ estimate for the
+kernel near the diagonal. This replaces the estimate for the
+transfer density on shrinking spheres. We combine the kernel
+estimate with moment identities to recover the coefficients.
+The proof of the local theorem concludes with a limiting
+argument in the two linearized cases and a point of contact
+argument in the nonlinear case.
+
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $(M,g)$ be a smooth compact connected Riemannian manifold of
+dimension $n\geq3$ with smooth nonempty boundary $\p M$, and let
+$\Gamma\subset\p M$ be a nonempty open set. We consider the
+anisotropic Calder\'on problem for the magnetic Schr\"odinger equation
+$P_{g,A,q}u=0$ in $M$, where
+\begin{equation}\label{Schrodinger}
+ \begin{aligned}
+ P_{g,A,q}u&=d_{\overline A}^{\,*}d_Au+qu\\
+           &=-J^{-1}(\p_j+iA_j)\big(Jg^{jk}(\p_k+iA_k)u\big)+qu,
+ \qquad J=\sqrt{\det g}.
+ \end{aligned}
+\end{equation}
+Here $A\in C^\infty(M;T^*M\otimes\C)$ and $q\in C^\infty(M;\C)$
+are the magnetic and electric potentials, respectively. We write
+$d_Au=du+iuA$, and $*$ denotes the formal Hermitian adjoint.
+In local coordinates $g=(g_{jk})$, $(g^{jk})=g^{-1}$,
+$\p_j=\p/\p x^j$, and $dV_g=J\dd x$ is the Riemannian volume
+measure. Repeated coordinate indices are summed unless fixed.
+
+Let $\nu_g$ be the exterior unit normal to $\p M$ and let $dS_g$
+be the induced surface measure. Since the boundary metric is
+unknown, we take as Neumann data the density
+\[
+ \mathcal N_{g,A}u=(\p_{\nu_g}u+iA(\nu_g)u)\,dS_g.
+\]
+The local Cauchy data set is defined by
+\begin{equation}\label{cauchy}
+ \begin{split}
+ \mathcal C^\Gamma_{g,A,q}
+ =\big\{(f,\mathcal N_{g,A}u|_\Gamma)
+   :\ &f\in C_c^\infty(\Gamma),\ u\in H^2(M),\\
+      &P_{g,A,q}u=0\ \text{in } M,\quad u|_{\p M}=f\big\},
+ \end{split}
+\end{equation}
+where $f$ is extended by zero to $\p M$. If zero is not a
+Dirichlet eigenvalue, \eqref{cauchy} is the
+graph of the local Dirichlet-to-Neumann map $\Lambda^\Gamma_{g,A,q}$,
+with $\langle\Lambda^\Gamma_{g,A,q}f,h\rangle
+=\int_\Gamma h\,\mathcal N_{g,A}u$ for $h\in C_c^\infty(\Gamma)$.
+Our results for Cauchy data require no spectral assumption.
+
+\subsection{The nonlinear problem}
+Besides diffeomorphisms fixing $\Gamma$ pointwise, there are
+two gauge invariances.
+For $c\in C^\infty(M;\R_+)$ and $\kappa\in C^\infty(M;\cx)$ set
+\begin{equation}\label{gauge}
+ g_c=c^{4/(n-2)}g,\quad A_\kappa=A-i\kappa^{-1}d\kappa,\quad
+ q_c=c^{-(n+2)/(n-2)}(-\Delta_g+q)c .
+\end{equation}
+Here $\R_+=(0,\infty)$, $\C^\times=\C\setminus\{0\}$ and
+$\Delta_g=\Div_g\nabla_g$, where $\nabla_g$ and $\Div_g$ denote
+the gradient and divergence. Using $d_A(\kappa v)=\kappa d_{A_\kappa}v$
+and $\sqrt{\det g_c}\,g_c^{-1}=c^2Jg^{-1}$, we obtain
+\begin{equation}\label{gauge_identity}
+ \begin{aligned}
+ P_{g_c,A_\kappa,q_c}v
+    &=c^{-(n+2)/(n-2)}\kappa^{-1}P_{g,A,q}(c\kappa v),\\
+ \mathcal N_{g_c,A_\kappa}v
+    &=(c/\kappa)\mathcal N_{g,A}(c\kappa v)
+                         -cv(\p_{\nu_g}c)\,dS_g.
+ \end{aligned}
+\end{equation}
+Thus $\mathcal C^\Gamma_{g_c,A_\kappa,q_c}=\mathcal C^\Gamma_{g,A,q}$
+if $c=\kappa=1$ and $\p_{\nu_g}c=0$ on $\Gamma$. The function
+$\kappa$ need not have a single-valued logarithm.
+
+These are the only obstructions to uniqueness.
+\begin{theorem}\label{thm_main}
+Let $(M_j,g_j)$, $A_j$ and $q_j$, $j=1,2$, be as above, with
+$\dim M_j=n\geq3$. Let $\Gamma_j\subset\p M_j$ be nonempty open
+sets and let $\iota:\Gamma_1\to\Gamma_2$ be a given diffeomorphism.
+For a function $f$ and a density $\mu$ on $\Gamma_2$ write
+$\iota^*(f,\mu)=(f\circ\iota,\iota^*\mu)$. Then
+\[
+       \mathcal C^{\Gamma_1}_{g_1,A_1,q_1}\subseteq
+       \iota^*\mathcal C^{\Gamma_2}_{g_2,A_2,q_2}
+\]
+if and only if there exist a smooth diffeomorphism
+$\Phi:M_1\to M_2$ with $\Phi|_{\Gamma_1}=\iota$ and functions
+$c\in C^\infty(M_1;\R_+)$, $\kappa\in C^\infty(M_1;\cx)$
+such that
+\begin{equation}\label{gauge_eq}
+ \begin{gathered}
+ \Phi^*g_2=c^{4/(n-2)}g_1,\qquad
+ \Phi^*A_2=A_1-i\kappa^{-1}d\kappa,\\
+ \Phi^*q_2=c^{-(n+2)/(n-2)}(-\Delta_{g_1}+q_1)c,\qquad
+ c|_{\Gamma_1}=\kappa|_{\Gamma_1}=1,\quad \p_{\nu_{g_1}}c|_{\Gamma_1}=0 .
+ \end{gathered}
+\end{equation}
+\end{theorem}
+
+The sets $\Gamma_j$ need not be connected. We henceforth identify
+them by $\iota$ and write $\Gamma$ for the common set.
+Pulling back by $\Phi$ and using \eqref{gauge_identity}, we see that
+\eqref{gauge_eq} implies equality of the Cauchy data sets.
+
+After this pullback, write
+$J_j=\sqrt{\det g_j}$ and $\A_j=J_jP_{g_j,A_j,q_j}$ in common
+coordinates. For these operators taking functions to densities,
+the interior identities in \eqref{gauge_eq} are equivalent to
+\begin{equation}\label{densitygauge}
+ \A_2=b\A_1(a\,\cdot),\qquad a=c\kappa,\quad b=c/\kappa .
+\end{equation}
+Indeed, \eqref{densitygauge} follows from \eqref{gauge_identity}. Conversely,
+if $\A_2=b\A_1(a\,\cdot)$ with $ab>0$, taking determinants in
+$J_2g_2^{-1}=abJ_1g_1^{-1}$ gives $g_2=(ab)^{2/(n-2)}g_1$.
+Set $c=(ab)^{1/2}$ and $\kappa=a/c$. Comparing the lower order
+terms in \eqref{gauge_identity} gives the identities for $A_2,q_2$.
+
+\begin{corollary}\label{cor_pure}
+Assume the inclusion of the Cauchy data sets in Theorem~\ref{thm_main}.
+\begin{enumerate}
+\item[(i)] If $q_1=q_2=q_*$ for some constant $q_*\in\C$, then
+$\Phi$ is an isometry and $\Phi^*A_2=A_1-i\kappa^{-1}d\kappa$.
+\item[(ii)] If $(M_1,g_1)=(M_2,g_2)$ and $\iota=\Id_\Gamma$, then
+$q_1=q_2$ and $A_2=A_1-i\kappa^{-1}d\kappa$.
+\end{enumerate}
+In both cases $\kappa\in C^\infty(M_1;\cx)$ and $\kappa|_\Gamma=1$.
+\end{corollary}
+
+
+
+Part~(i) requires no a priori relation between $A_1$ and $A_2$,
+since the transformation of $q$ in \eqref{gauge} is independent of $A$.
+
+\begin{convention}
+For part~(ii) it is essential to use $d_{\overline A}^{\,*}d_A$
+in \eqref{Schrodinger} when $A$ is complex. Indeed, let
+$A=iB$, where $B$ is a smooth real one-form supported in
+$M^\circ$, the interior of $M$, with $dB\ne0$. Writing
+$B^\sharp=g^{-1}B$ for the metric dual of $B$, we have
+$(d-B)^*(d-B)=-\Delta_g+\Div_g B^\sharp+|B|_g^2$.
+Thus for $q=-\Div_g B^\sharp-|B|_g^2$ the operator $d_A^*d_A+q$
+has the same Cauchy data as $-\Delta_g$, although $dA\ne0$.
+\end{convention}
+
+\subsection{The two linearized problems}
+We first linearize $\Lambda_{g,0,0}^\Gamma$ with respect to the
+metric. Let $\Sym^2T^*M$ denote the bundle of real symmetric
+covariant $2$-tensors. For such a tensor $k$ we define $b(k)$
+by its action on covectors,
+\[
+ b(k)(\xi,\eta)=\tfrac12(\tr_g k)\langle\xi,\eta\rangle_g
+                         -k(\xi^\sharp,\eta^\sharp).
+\]
+Here $\tr_g k=g^{ij}k_{ij}$, $\langle\xi,\eta\rangle_g=g^{ij}\xi_i\eta_j$
+and $\xi^\sharp=g^{-1}\xi$. In particular,
+$b(k)(du,dv)=b(k)^{ij}\p_i u\,\p_j v$ and $\nabla_g u=(du)^\sharp$.
+
+Let $u_f$ be the harmonic extension of $f$. For smooth $k$ and
+$f,h\in C_c^\infty(\Gamma)$ we have
+\[
+ \left.\frac{d}{dt}\right|_{t=0}
+ \langle\Lambda_{g+tk,0,0}^\Gamma f,h\rangle
+       =\int_M b(k)(du_f,du_h)\,dV_g .
+\]
+Indeed, $b(k)\,dV_g$ is the variation of $g^{-1}dV_g$, and the
+variations of the harmonic extensions have zero trace. For each
+$f,h$ the right hand side extends continuously to $k\in L^2$.
+
+If $\Phi_t$ is the flow of a smooth vector field $X$ tangent
+to $\p M$, the Lie derivative of $g$ along $X$ is given by
+\[
+ \left.\frac{d}{dt}\right|_{t=0}\Phi_t^*g=\mathcal L_Xg,\qquad
+ (\mathcal L_Xg)_{ij}=\nabla_iX_j+\nabla_jX_i .
+\]
+Here $X_j=g_{jk}X^k$ and $\nabla$ is the Levi-Civita connection
+of $g$. For $X\in H^1(M;TM)$ the coordinate formula defines
+$\mathcal L_Xg$ by weak differentiation.
+
+\begin{theorem}\label{thm_tensor}
+Let $n\geq3$ and let $k\in L^2(M;\Sym^2T^*M)$. Then
+\begin{equation}\label{density_eq}
+       \int_M b(k)(du,dv)\,dV_g=0
+\end{equation}
+for all harmonic functions $u,v$ with traces in $C_c^\infty(\Gamma)$
+if and only if $k=\mathcal L_Xg$ for some $X\in H^1(M;TM)$
+tangent to $\p M$ and vanishing on $\Gamma$ in the sense of traces.
+\end{theorem}
+
+For smooth $X$ as in the theorem the flow fixes $\Gamma$ pointwise.
+Elsewhere on $\p M$ the tangential component of $X$ may be nonzero.
+Since $k\mapsto b(k)$ is invertible for $n\geq3$, the theorem
+also describes the $L^2$ orthogonal complement of the span of
+$du\odot dv=\tfrac12(du\otimes dv+dv\otimes du)$. Here we use
+metric duality and may take $u,v$ real by bilinearity.
+
+\begin{corollary}\label{cor_scalar}
+The linear span of $\langle du,dv\rangle_g$, with $u,v$ as in
+Theorem~\ref{thm_tensor}, is dense in $L^2(M)$.
+\end{corollary}
+
+For the electric potential we allow $n\geq2$ and $q\in L^\infty(M;\C)$,
+keeping $A$ smooth and \eqref{cauchy} unchanged. We denote by
+$\top$ the formal transpose for the complex bilinear pairing
+$\int_M uv\dd V_g$. Thus $P_{g,A,q}^\top=P_{g,-A,q}$, since for
+$u,v\in C_c^\infty(M^\circ)$,
+\[
+ \int_M(P_{g,A,q}u)v\dd V_g
+ =\int_M\big(\langle d_Au,d_{-A}v\rangle_g+quv\big)\dd V_g,
+\]
+where we extend the metric pairing by complex bilinearity.
+
+Assume for the moment that zero is not a Dirichlet eigenvalue
+of $P=P_{g,A,q}$. For $h,l\in C_c^\infty(\Gamma)$ let $v$ and
+$u$ solve $Pv=0$ and $P^\top u=0$ with boundary values $h$ and
+$l$, respectively. For $f\in L^\infty(M;\C)$ we have
+\begin{equation}\label{eq_dq}
+ \left.\frac{d}{dt}\right|_{t=0}
+ \langle\Lambda^\Gamma_{g,A,q+tf}h,l\rangle
+             =\int_M fuv\,dV_g .
+\end{equation}
+Indeed, if $v_t$ solves $(P+tf)v_t=0$ with trace $h$, then
+$\dot v=\p_t v_t|_{t=0}$ satisfies $P\dot v=-fv$ and
+$\dot v|_{\p M}=0$. Green's formula gives \eqref{eq_dq}.
+By elliptic regularity and Sobolev iteration,
+$u,v\in W^{2,p}(M)$ for all $1<p<\infty$. Hence the right
+hand side extends continuously to $f\in L^2(M)$.
+
+The linearization on $L^2(M;\C)$ is understood in terms of
+these extended pairings for all $h,l\in C_c^\infty(\Gamma)$.
+Its injectivity is equivalent to density of the span of $uv$
+in $L^2(M;\C)$. We prove this density for two possibly different
+operators, allowing zero to be a Dirichlet eigenvalue of either.
+
+\begin{theorem}\label{thm_electric}
+Let $n\geq2$ and let $A_j\in C^\infty(M;T^*M\otimes\C)$,
+$q_j\in L^\infty(M;\C)$, $j=1,2$. Suppose that $f\in L^2(M;\C)$
+satisfies
+\begin{equation}\label{prodreal}
+                \int_M fuv\,dV_g=0
+\end{equation}
+for all $u,v\in H^2(M)$ such that
+\[
+ P_{g,-A_1,q_1}u=P_{g,A_2,q_2}v=0,\qquad
+ u|_{\p M},v|_{\p M}\in C_c^\infty(\Gamma).
+\]
+Then $f=0$.
+\end{theorem}
+
+The minus sign comes from the transpose. Taking $A_1=A_2=A$ and
+$q_1=q_2=q$ gives injectivity whenever \eqref{eq_dq} is defined.
+With $A$ fixed
+we also obtain the following nonlinear result.
+
+\begin{corollary}\label{cor_q}
+Let $n\geq2$, and let $(M,g)$ and $A\in C^\infty(M;T^*M\otimes\C)$
+be fixed. If $q_j\in L^\infty(M;\C)$, $j=1,2$, and
+$\mathcal C^\Gamma_{g,A,q_1}\subseteq\mathcal C^\Gamma_{g,A,q_2}$,
+then $q_1=q_2$.
+\end{corollary}
+
+\subsection{Previous literature}
+Injectivity of the linearization at a constant conductivity was
+proved in \cite{Calderon} using harmonic exponentials. For the
+nonlinear problem in Euclidean domains of dimension $n\geq3$,
+see \cite{SU} for full data and \cite{BU,Isa,KSU} for partial
+data. For results on Riemannian manifolds see \cite{DKSU,DKLS,KS}
+and, for $L^{n/2}$ potentials on admissible manifolds,
+\cite{DKS,TzouLp}. In dimension two, see \cite{Bukh,CW,Fei} for
+full data in the plane and \cite{IUY,GT} for local data in the
+plane and on Riemann surfaces, respectively.
+
+For the anisotropic problem with real analytic metrics see
+\cite{LU,LaU}. For the Poisson embedding approach and the
+conformal Laplacian see \cite{LLS} and \cite{LLSconf}, respectively.
+In~the~real analytic setting, the boundary data determine the
+manifold, the metric and a real-valued potential up to the
+diffeomorphism and conformal gauges \cite{CLLT}. For rigidity
+near Euclidean and conformally Euclidean metrics see
+\cite{Lin,MS,MSH}, and for the connection with lens rigidity at
+high fixed frequency see \cite{CKSU}.
+
+On a fixed manifold $M$ of dimension $n\geq3$, the local
+Dirichlet-to-Neumann map of the Laplace--Beltrami operator
+determines $g$ up to a diffeomorphism fixing $\Gamma$ pointwise.
+See \cite[Theorem~1.1]{OAI} for $\Gamma\ne\p M$ and
+\cite[Corollary~1.2]{OAI} for $\Gamma=\p M$. For a formalization
+in Lean see \cite[Section~3]{CO}.
+
+For the magnetic Schr\"odinger operator we refer to
+\cite{DKSjUmag,KUmag} in Euclidean domains, to
+\cite{Bha,DKSU,KUcta,Sel,SY} on admissible and conformally
+transversally anisotropic manifolds, and to \cite{GTmag,Tzou}
+on Riemann surfaces. See \cite{Cekic} for the Yang--Mills problem
+and for boundary determination for the connection Laplacian with
+a potential. For the recovery of the bundle and the connection
+up to gauge and an isometry of the base manifold in the real
+analytic setting, see \cite{GK}.
+
+By \cite[Theorem~1.1]{OAIunit}, measurements at zero frequency
+on a proper open boundary patch $\Gamma$ determine a smooth
+metric and a unitary connection on the trivial Hermitian bundle
+of rank two up to a diffeomorphism and a unitary gauge, both
+equal to the identity on $\Gamma$. In
+Theorem~\ref{thm_main} we work on the trivial complex line bundle
+and allow a nonunitary connection and an unknown complex-valued
+electric potential. When $M_1=M_2$, $\iota=\Id_\Gamma$ and
+$A_j=q_j=0$, Corollary~\ref{cor_pure}(i) gives the result of
+\cite{OAI}.
+
+Uniqueness for a nonlinear map need not imply injectivity of
+its differential. For the linearized anisotropic problem with full
+data, see \cite[Theorem~1.13, $k=0$]{Sha} and
+\cite[Theorem~3]{CF} in Euclidean domains and
+\cite[Proposition~3.16]{MS} for a conformally Euclidean background. Theorem~\ref{thm_tensor}
+allows an arbitrary smooth metric, $L^2$ perturbations and local data.
+
+For harmonic functions with local boundary data in Euclidean
+domains, the spans of $uv$ and $\nabla u\cdot\nabla v$ are dense
+in $L^1$ by \cite{DKSjU} and \cite{KU}, respectively. For the
+linearized problem in transversally anisotropic geometries see
+\cite{DKLLS,KLS}, for completeness of products on classes of
+K\"ahler manifolds \cite{GST,LS}, and for local analytic regularity
+\cite{SjU}. Density of products of solutions with local data
+for a formally self-adjoint operator on an analytic background
+was proved in \cite{BLU}. Theorem~\ref{thm_electric} allows two
+magnetic Schr\"odinger operators on a smooth manifold.
+
+\subsection{Outline of the proofs}
+We attach a cap along a patch of $\Gamma$ and perturb the extended
+electric potentials in the cap to make the Dirichlet problems invertible.
+In the nonlinear problem, boundary determination allows a common
+extension, and the inclusion of the Cauchy data sets gives equality
+of the Green functions in the cap. The inverse kernel $G_j$ of
+$P_j=P_{g_j,A_j,q_j}$ relative to $dV_{g_j}$ is that of
+$\A_j=J_jP_j$ relative to coordinate measure.
+
+Consider first the metric problem. In harmonic coordinates on
+$U$ about zero suppose that $g_1=g_2$ on one side $W$ of a smooth
+hypersurface through zero and $G_1=G_2$ on $W^2$ off the diagonal
+$\diag$. With $A_j=q_j=0$ in $U$ we have
+\[
+ D_j=J_jg_j^{-1},\qquad \p_iD_j^{ik}=0,\qquad
+ B=\A_2-\A_1=-(D_2-D_1)^{ik}\p_{ik},
+\]
+where $\p_{ik}=\p_i\p_k$. Following \cite[(3.11)]{OAI}, define the mixed
+Green kernel $F$ on the cross $(W\times U)\cup(U\times W)$ off $\diag$
+by $F=G_1$ for $y\in W$ and $F=G_2$ for $x\in W$.
+Then $\A_{1,x}F=\A_{2,y}^{\Lt}F=0$. Thus $H=G_1-F$ vanishes for
+$y\in W$ and satisfies
+\begin{equation}\label{kernel_eq}
+       \A_{1,x}H=0,\qquad \A_{2,y}^{\Lt}H=B_y^\Lt G_1 .
+\end{equation}
+Here $\Lt$ denotes transposition relative to coordinate measure,
+so $(JP)^\Lt=JP^\top$.
+
+Both linearized problems lead to \eqref{kernel_eq}. For the
+metric, $\A_1=\A_2$ and $B=-C^{ik}\p_{ik}$ with
+$C=Jb(k-\mathcal L_Xg)$ for a suitable $X$. For the electric
+potential, $B=Jf$ acts by multiplication and, for $x\in W$,
+$H$ is the kernel of $G_1 f G_2$ relative to $dV_g$.
+In all three cases we seek to prove that $B=0$ near zero.
+
+If \eqref{kernel_eq} held across the diagonal, applying
+$\A_{1,x}$ to the second equation would give $B_y^\Lt\Del=0$,
+hence $B=0$. The difficulty is that continuation may introduce
+terms supported on the diagonal. In the metric problem, continuation of $F$ to a punctured
+neighborhood, possible for equal metrics by Corollary~\ref{cor_puncture},
+would already force conformality. Otherwise Proposition~\ref{prop_punctured}
+would extend $F$ across the diagonal, contradicting the singularity
+of $G_1$ on $W^2$.
+
+We therefore continue $H$ only down to a small distance $r(y)>0$
+and cut it off near the diagonal. Write $K$ for the resulting
+kernel and put $\RR_1=\A_{1,x}K$,
+$\RR_2=\A_{2,y}^\Lt K-B_y^\Lt G_1$. Commutation gives
+\begin{equation}\label{introcomm}
+                  \A_1\RR_2-\RR_1\A_2=-B .
+\end{equation}
+This identity has two uses. First, it determines the moments of
+the errors. In the pure and linearized metric problems,
+$\RR_1^\Lt$ and $\RR_2$ annihilate affine functions in harmonic
+coordinates, since their values on these functions are harmonic
+and vanish on an open set. Subtracting the first order Taylor
+polynomial from each test thus gains two powers of the distance
+to the diagonal. Secondly, $K-G_1\RR_1$ solves both homogeneous
+equations and vanishes for $y\in W$. Unique continuation gives
+\begin{equation}\label{introgreen}
+                            K=G_1\RR_1 .
+\end{equation}
+Thus the error on the inner annulus determines $H$ at larger distances.
+
+A common conformal change makes a supporting hypersurface strictly
+convex for the new metrics $\gamma_j$. Following \cite[(4.5)]{OAI},
+we regularize a large power of the positive part of the shifted
+signed distance to this surface, obtaining the radius $r_s$,
+$0<s\leq1$, in \eqref{radius}. Put $h_j=r_s^{-2}\gamma_j$.
+Negative curvature of $h_1$ gives convexity of
+$\ell=d_{h_1}(x,y)$, which we use twice.
+
+First, the second variation of $\ell$ permits continuation down
+to $\ell=1/2$. We start with a ball and an annulus as in
+\cite[Section~3]{OAI}. In Appendix~\ref{app_cross} we prove
+extension from a cross by minimizing a quadratic functional in one
+variable and interpolating in both. For the classical results on
+separately analytic and separately harmonic functions see
+\cite{Sic} and \cite{Zer}, respectively.
+
+Continuation alone gives no uniform bound as $s\to0$.
+For $g_j$-harmonic functions $u_j$ agreeing on $W$, the formula
+in \cite[Proposition~4.3]{OAI} expresses $u_2(y)$ as the integral
+of $u_1$ against a \emph{transfer density} on a geodesic sphere
+about $y$. Under the coefficient bound in \cite[(4.10)]{OAI},
+an expansion in spherical harmonics gives a uniform $L^2$ bound
+for this density after localization in the center variable
+\cite[Lemma~5.4]{OAI}. Exact reproduction of affine functions
+then gives a gain of two powers of the radius in the $L^2$
+estimate for $u_2-u_1$, see \cite[Lemma~6.1]{OAI}. In the pure
+metric case we obtain this cancellation for the cutoff errors
+directly from \eqref{introcomm}.
+
+We use the convexity of $\ell$ a second time to estimate
+$H$ directly by integration by parts on the product manifold.
+The multiplier
+\[
+ X_\ell=\big(|d_y\ell|_{h_2}^2\nabla_{h_1,x}\ell,-\nabla_{h_2,y}\ell\big)
+\]
+is tangent to the level sets of $\ell$ since $|d_x\ell|_{h_1}=1$.
+For equal metrics it moves both endpoints along the joining
+geodesic at fixed distance. Integrating by parts with $X_\ell$
+and a weighted difference of the two Laplacians gives the
+Hessian of $\ell$. A second integration by parts, in $x$ alone, controls the
+missing radial derivative. Neither requires Cauchy data on
+$\ell=1$. We estimate the outer cutoff error by \eqref{introgreen}.
+
+In the linearized problems we let $s\downarrow0$ in the moment
+estimate of Lemma~\ref{lem_tests}. For the electric potential
+we subtract only values, and the factor $r_s^{1/4}$ in
+\eqref{A_def} suffices. In the nonlinear problem we take the
+least $s$ for which the discrepancy $\J$ in \eqref{size}
+satisfies $\J\leq r_s^{(n+1)/2}$. If $s>0$, equality holds
+somewhere. For the pure metric problem the gain
+$1+n/2>(n+1)/2$ gives a contradiction there, see
+Remark~\ref{rem_real}.
+
+In the magnetic case we normalize $\A_j$ to
+$l_j\A_j(k_j\,\cdot)$ using nonvanishing forward and transpose
+solutions $k_j,l_j$. The normalized operators and their transposes
+annihilate constants. We take real parts of quotients of solutions
+as coordinates, cf.\ \cite{CLLT,LLS} and \cite[Proposition~2.5, (2.8)]{OAIunit}.
+To cancel the first moments we add a vector field $S$ to $\RR_1^\Lt$
+and subtract a vector field $T$ from $\RR_2$. By \eqref{introcomm}
+we now estimate $B+\A_1T+S^\Lt\A_2$. Its coefficients of $\p_i^3$
+compare the fields, and the quadratic terms compare the principal
+matrices. Since these matrices are real up to scalar factors, the
+conformal Killing calculation of \cite[Lemma~6.5]{OAIunit} completes
+the argument.
+
+Let us emphasize the main simplification of the argument in
+\cite{OAI,OAIunit}. The same convexity of the distance function
+that permits continuation of the mixed Green kernel also yields,
+by integration by parts on the product manifold, a direct $L^2$
+estimate for $H$ near the diagonal. Together with the moment
+identities for the cutoff errors, this allows us to dispense with
+the construction and estimation of transfer densities on shrinking
+spheres and the associated spherical harmonic analysis. The same
+argument applies to both linearized problems.
+
+\subsection{Organization of the paper}
+Sections~\ref{sec_cross}--\ref{sec_diagonal} reduce the local
+problem to the annulus estimate proved in Sections~\ref{sec_restrict}
+and~\ref{sec_annulus}. Sections~\ref{sec_global}--\ref{sec_electric}
+give the three global proofs, with the corollaries proved in
+Sections~\ref{proof_cor_pure}, \ref{proof_cor_scalar} and~\ref{proof_cor_q},
+respectively. Appendices~\ref{app_cross} and~\ref{app_jets} contain
+the arguments on continuation and jets from \cite{OAI,OAIunit}
+in the form needed here.
+
+\section{A local inverse problem for mixed kernels}\label{sec_cross}
+In Sections~\ref{sec_cross}--\ref{sec_annulus} we assume
+$n\geq3$ in the two metric problems and $n\geq2$ in the
+linearized electric potential problem. Let $U$ be a coordinate neighborhood of
+zero and $W\subset U$ one side of a smooth hypersurface through zero.
+We call points in $W$ exterior and $(W\times U)\cup(U\times W)$
+the cross. We identify densities with their coefficients
+relative to $\dd x$ and write $\Lt$ for the transpose in this measure.
+Kernels act in the second variable. Put $D(g)=\sqrt{\det g}\,g^{-1}$
+and let $G$ be a two-sided Green kernel for $\A_1$, so that
+\[
+ \A_{1,x}G=\A_{1,y}^{\Lt}G=\Del,\qquad
+ \langle \Del,\Psi\rangle=\int\Psi(y,y)\dd y .
+\]
+We use kernels obtained from a Dirichlet inverse on a larger manifold, allowing
+smooth nonvanishing multipliers on either side and changes of charts. On compactly
+contained charts $G$ is bounded on $L^2$, $\A_1G=I$ locally on
+compactly supported inputs and $G\A_1=I$ on $H_c^2$. A subscript
+$c$ indicates compact support.
+
+\begin{theorem}\label{thm_local}
+Suppose on $((W\times U)\cup(U\times W))\setminus\diag$ that $H\in L^2_{\rm loc}$
+vanishes for $y\in W$ and satisfies
+\begin{equation}\label{H_eq}
+              \A_{1,x}H=0,\qquad \A_{2,y}^\Lt H=B_y^\Lt G .
+\end{equation}
+In each of the following cases $B=0$ near zero.
+\begin{enumerate}
+\item[(i)] $n\geq3$, $B=\A_2-\A_1$, $\A_1=\A_2$ on $W$, and
+\begin{equation}\label{balanced}
+ \A_j=-\p_i(D_j^{ik}\p_k)+b_j^i\p_i,\qquad
+ D_j=\omega_j D(g_j),\quad |\omega_j|=1,\quad \p_i b_j^i=0.
+\end{equation}
+All coefficients are smooth, $\omega_j(0)=1$, and $|H|\leq C|x-y|^{2-n}$ on the
+cross near $(0,0)$. There are $n$-tuples $U_j,V_j$ of complex
+solutions of the forward and transpose equations, respectively, with
+\begin{equation}\label{frames}
+ \begin{gathered}
+ \A_j U_j=\A_j^\Lt V_j=0\quad\text{in }U,\qquad
+ U_1=U_2,\quad V_1=V_2\quad\text{on }W,\\
+ \Re U_j=x\quad\text{in }U,\qquad
+ j^1_0 U_j=j^1_0 V_j=j^1_0 x .
+ \end{gathered}
+\end{equation}
+Here the operators act componentwise, and $j^a_z$ denotes the
+values of all derivatives through order $a$ at $z$, including
+the function itself. We omit $z$ when it is understood. Both operators in
+\eqref{balanced} and their transposes annihilate $1$.
+\item[(ii)] $n\geq3$, $\A_1=\A_2=-\p_i(D(g)^{ik}\p_k)$ in harmonic coordinates for
+$g$, $B=-C^{ik}\p_{ik}$ with $C$ a symmetric $L^2$ matrix density, zero on $W$ and
+$\p_i C^{ik}=0$ in distributions.
+\item[(iii)] $n\geq2$, $\A_j=JP_j$, where $P_j=P_{g,A_j,q_j}$
+with $A_j,q_j$ as in Theorem~\ref{thm_electric} and
+$J=\sqrt{\det g}$. Here $B$ is multiplication by $Jf$ with
+$f\in L^2$, zero on $W$. Only the principal metrics need agree.
+\end{enumerate}
+\end{theorem}
+
+In (ii) and (iii) set $g_1=g_2=g$ and $\omega_1=\omega_2=1$.
+In each case dividing $\A_j$ or $\A_j^\Lt$ by $\omega_j J_j$
+gives $-\Delta_{g_j}$ up to smooth first order terms and a
+bounded potential. In (iii), for instance, writing $Zu=du(Z)$
+for the action of a vector field, we obtain from \eqref{Schrodinger}
+\[
+ P_{g,A,q}=-\Delta_g+Z+Q,\quad Z=-2iA^\sharp,\quad
+ Q=q-i\Div_g A^\sharp+\langle A,A\rangle_g .
+\]
+Conversely, any smooth complex vector field $Z$ and bounded
+complex potential $Q$ arise in this way, since we can take
+$A=\tfrac{i}{2} g(Z,\cdot)$ and solve for $q$.
+
+In (i) the normalization \eqref{balanced} is obtained by dividing
+the forward and transpose solutions by separate reference
+solutions, see Section~\ref{sec_global}. In (ii) the choice of
+the vector field $X$ in Section~\ref{sec_tensor} gives the
+divergence condition, whence $B^\Lt=B=-\p_i(C^{ik}\p_k)$
+on test functions. The divergence condition cannot be dropped.
+Indeed, take $C=\eta D(g)$ with $\eta$ smooth, zero on $W$ and
+nonzero arbitrarily close to zero. Then
+$\p_i C^{ik}=D(g)^{ik}\p_i\eta$ in harmonic coordinates, while
+$B=\eta\A_1$. Thus $B_y^\Lt G=\A_{1,y}^\Lt(\eta(y)G)$ and
+$H(x,y)=\eta(y)G(x,y)$ satisfies \eqref{H_eq} off the diagonal
+on the cross.
+
+We prove Theorem~\ref{thm_local} in
+Sections~\ref{sec_spheres}--\ref{sec_annulus}.
+
+\subsection{Bounds for the Green kernel}
+We recall a simple proof of the estimates we need, including
+the case of a bounded potential in dimension two. For estimates
+for real divergence form operators see \cite{GW}. Write
+$\alpha=1$ if $n\geq3$ and $\alpha=1/2$ if $n=2$. On the product
+of two balls of radius $d/10$ whose centers are distance $d$ apart,
+\begin{equation}\label{Greenbounds}
+ |G|+d|\p_{x,y}G|\leq C d^{2\alpha-n}.
+\end{equation}
+Here $\p_{x,y}$ denotes all first derivatives in $x$ and $y$.
+For smooth coefficients the analogous bounds hold with $d^a|\p^aG|$ on the left.
+Indeed the global inverse is bounded from $H^{-1}$ to $H^1_0$ by Fredholm theory and
+elliptic regularity. By Sobolev embedding, restriction of $H^1_0$ to a ball of
+radius $d$ has $L^2$ norm at most $C d^\alpha$ times the $H^1$ norm, using $L^4$ in
+dimension two. This estimate and its dual give an $L^2$ operator
+norm $O(d^{2\alpha})$ between the concentric balls of radius $d/5$.
+Interior evaluation on the first $d/10$ ball costs $Cd^{-n/2}$.
+By duality the resulting row lies in $L^2$ on the second larger
+ball and solves the transpose equation there. Evaluation on
+the smaller ball costs another $Cd^{-n/2}$. The same bounds hold
+for scaled first derivatives by interior $W^{2,p}$ estimates and
+iteration to $p>n$. To see that this representative gives the whole
+kernel, partition a smaller coordinate cube into cubes of side
+$\epsilon$. The inverse and integration against this kernel have
+the same off-diagonal blocks, by testing in distinct open cubes.
+Each diagonal block has norm $O(\epsilon^{2\alpha})$, by the
+restriction estimate for the inverse and by Schur's test for
+the kernel. Their difference has the same bound in operator norm.
+Letting $\epsilon\to0$ proves the assertion.
+
+\subsection{Continuation across a hypersurface}
+We recall the criterion of \cite[Proposition~3.3]{OAI}.
+Let $L_j$ be $-\Delta_{g_j}$ up to smooth complex first order
+terms and bounded complex potentials. We call an $L^2_{\rm loc}$
+function $F$ a joint solution if $L_{1,x}F=L_{2,y}F=0$.
+Write $d_i,\nabla_i$ for the differential and gradient in the
+$i$th factor, with norms and orthogonality taken in $g_i$.
+On a smooth hypersurface $\rho(x,y)=0$ with $d_i\rho\ne0$ set
+$a_i=\nabla_i\rho/|d_i\rho|^2$ and let $\mathcal Q$ be the Hessian
+of $\rho$ for $g_1\oplus g_2$. We require that for all
+$v_i\perp a_i$ with $|v_i|=|a_i|$,
+\begin{equation}\label{mixedtest}
+ \mathcal Q((a_1,-a_2),(a_1,-a_2))+\mathcal Q((v_1,v_2),(v_1,v_2))>0 .
+\end{equation}
+Both arguments are tangent to the hypersurface. Multiplying $\rho$
+by a positive function preserves the sign. So do separate changes
+$g_i\mapsto e^{2\varphi_i}g_i$, since $a_i,v_i$ are unchanged
+and the Hessian corrections at them are $-d\varphi_i(a_i)$ and
+$d\varphi_i(a_i)$, respectively.
+
+\begin{proposition}\label{prop_germ}
+Under \eqref{mixedtest} a joint solution given on $\{\rho>0\}$
+near a point of the hypersurface extends through that point.
+Only compact subsets of the open positive side are needed.
+\end{proposition}
+
+We give the proof in Appendix~\ref{app_cross}, where we also
+recall unique continuation for a single equation and for the
+elliptic sum $L_{1,x}+L_{2,y}$. The latter implies that two
+joint solutions agreeing on a nonempty open subset of a
+connected overlap agree throughout the overlap.
+
+
+\subsection{The inhomogeneous equation}
+On a product $U_x\times U_y$ we write
+$H_x^aH_y^b=H^a(U_x;H^b(U_y))$, with $H^0=L^2$. We call the
+product separated if the closures of the factors are disjoint.
+On a small separated product solve $\A_{2,y}^\Lt L=B_y^\Lt G$ with
+zero Dirichlet values in the second factor. First divide by
+$\omega_2 J_2$. Coercivity of the
+resulting form on small domains follows from Poincar\'e's inequality. For (ii) use
+$B^\Lt=B=-C^{ik}\p_{ik}$. In (iii) the source is $J(y)f(y)G(x,y)$ and belongs to
+$H_x^2L_y^2$ on smaller separated boxes by \eqref{Greenbounds} and the homogeneous
+$x$ estimate. In every case the source is annihilated by $\A_{1,x}$ and thus
+$\A_{1,x}L=0$ by uniqueness. Continue the joint solution $H-L$ using Proposition~\ref{prop_germ}
+and add $L$ back. Differences of two such continuations solve both
+homogeneous equations. On separated products we obtain
+$H\in H^2_{x,\rm loc}H^2_{y,\rm loc}$ by interior regularity in
+each variable. In (i) uniform $L^2$ bounds on $H$ and uniform smooth
+bounds on the coefficients and source give uniform bounds for every
+fixed derivative on smaller boxes. In (ii) and (iii) only finiteness
+is needed.
+
+\section{Moving geodesic spheres}\label{sec_spheres}
+
+\subsection{Preparation by distance to the interface}
+Denote by $d_{g_j}$ the distance for $g_j$ and by $\psi_0$
+the signed $g_1$-distance to the interface, negative in $W$.
+We first move both points across the interface at fixed separation.
+
+\begin{lemma}\label{lem_preparation}
+For each $A>1$ there is a neighborhood $U_A$ of zero on which
+$H$ extends from the cross to
+\begin{equation}\label{cone}
+ \{(x,y)\in U_A^2:x\ne y,\quad \psi_0(y)<A d_{g_1}(x,y)\}.
+\end{equation}
+In case (i) $|\p^k H|\leq C_{A,k}d_{g_1}(x,y)^{2-n-k}$ there for each $k$. In (ii)
+and (iii) we have the regularity at the end of
+Section~\ref{sec_cross} on separated products.
+\end{lemma}
+We give the proof, following \cite[Section~3.5]{OAI}, in
+Appendix~\ref{app_cross}. The assertion precedes the change
+of coordinates and dilation below.
+
+\subsection{Convexification}
+The metrics agree at zero. In (i) this follows by continuity
+from $W$, since $\omega_j(0)=1$ and $D(g)$ determines $g$ for
+$n\geq3$. By a common linear change of coordinates take
+$g_j(0)=I$, with $W$ below a graph tangent to $x^n=0$. In (i)
+transform the solution components accordingly and the operators
+as densities. For a small $\lambda>0$ use
+\begin{equation}\label{dilation}
+ g_{j,\lambda}(x)=g_j(\lambda x),\qquad
+ (G,H)_\lambda(x,y)=\lambda^{n-2}(G,H)(\lambda x,\lambda y).
+\end{equation}
+For the magnetic equation the rescaled potentials are
+$\lambda A_j(\lambda x)$ and $\lambda^2 q_j(\lambda x)$.
+An order $a$ coefficient in a second order equation is multiplied by $\lambda^{2-a}$
+after composition with $\lambda x$. Thus \eqref{H_eq} is unchanged in form. In (i)
+divide the dilated $U_j,V_j$ by $\lambda$ so both tend smoothly to $x$. Thus
+$\omega_j\to1$ and $g_j\to I$. We use the same letters for the
+dilated objects, including $W$. In (ii) and (iii) fix the dilation after
+the geometric choices. In particular the constant in \eqref{Greenbounds} for $n=2$
+may depend on it.
+
+We change only the geometry used for continuation and estimation. For fixed small $\epsilon>0$ put
+\begin{equation}\label{convexification}
+ \phi=\epsilon x^n,\qquad \gamma_j=e^{-2\phi}g_j,\qquad g=\gamma_1 .
+\end{equation}
+From now through Section~\ref{sec_annulus}, $g$ without a subscript
+denotes the auxiliary metric $\gamma_1$. We leave the operators,
+solutions and coordinates unchanged. With $x'=(x^1,\ldots,x^{n-1})$,
+take the surface $x^n=-\delta_0|x'|^2$, where $0<\delta_0\ll\epsilon$.
+Its lower side and the surface except for zero lie in $W$ for small
+$\lambda$. Let $\nu$ be the downward $g_j$-unit normal and
+$g_{j,\top}$ the induced metric. The second fundamental form
+$\mathrm{II}_j(X,Y)=g_j(\nabla_X^{g_j}\nu,Y)$ changes to
+$e^{-\phi}(\mathrm{II}_j-(\nu\phi)g_{j,\top})$ under
+\eqref{convexification}. Since $\mathrm{II}_j=O(\lambda+\delta_0)$
+and $-\nu\phi\geq\epsilon/2$, both the
+supporting surface and the original interface become strictly convex.
+
+Let $\psi$ be signed $g$-distance to this surface, positive above
+it, and extend coordinates $z'$ on the surface by normal transport.
+In a fixed small collar, for some uniform $c_*>0$,
+\begin{equation}\label{convex}
+ |d\psi|_g=1,\qquad \Hess_g\psi\leq-c_*(g-d\psi\otimes d\psi).
+\end{equation}
+In particular the trace on every two-plane is at most $-c_*$.
+For $R_0$ small and then $t_0>0$ sufficiently small put
+\[
+ Y=\{|z'|\leq R_0,\ |\psi|\leq3t_0\},\qquad t=\psi-t_0 ,
+\]
+where $Y$ and its dilates are taken in $(z',\psi)$ coordinates.
+On $|z'|\geq R_0/2$
+the supporting surface lies a fixed distance into $W$. Thus
+$Y\setminus\tfrac12Y\subset W\cup\{t>t_0/2\}$.
+Fix a connected open neighborhood $Y_0\Subset Y^\circ$ of $\tfrac12Y$
+and $0\leq\chi\leq1$ in $C_c^\infty(Y^\circ)$ equal to one near
+$\overline Y_0$, fixed in collar coordinates.
+Choose $R>0$ so small that the $2R$-neighborhoods of $Y$, $Y_0$
+and some ball in $Y_0\cap W$ lie in the chart, $\{\chi=1\}$ and
+$W$, respectively, with $2R$ below a common normal radius.
+These choices are uniform by smooth convergence in collar coordinates.
+
+We choose $m$ even and large after $R$, with
+$m>\max\{27,2n+10\}$, then $A$ in Lemma~\ref{lem_preparation},
+and finally $\lambda$ small. The constants $C_0$ are independent
+of $m,A,\lambda,s$. The constants $C_m$ may depend on $m,A$
+and, in cases (ii) and (iii), also on the fixed dilation and
+the kernel $H$, but are independent of $s$. We write $a\lesssim b$
+if $a\leq Cb$ for a uniform constant and $a\asymp b$ if also
+$b\lesssim a$.
+
+\subsection{The radius as a function of signed distance}
+We regularize $t_+=\max\{t,0\}$ as in \cite[(4.5)]{OAI}. The
+concavity of its logarithm will give the curvature bound below.
+For $0<s\leq1$ and a large even integer $m$ let
+\begin{equation}\label{radius}
+         w_s(t)=s\log(1+e^{t/s}),\qquad r_s=w_s^m .
+\end{equation}
+Then $\p_s w_s>0$ and $w_s\downarrow t_+$ as $s\downarrow0$.
+We take $|t|<1/16$, so $1/2<w_1<3/4$. Write $w=w_s$, $r=r_s$,
+$\varrho=\log r$ and $\beta=\p_t\varrho=|d\varrho|_g$. We also
+write $r_s(y)=r_s(t(y))$ and similarly for $w_s$ and $\beta$. Since
+\[
+        \beta=m\,\frac{1-e^{-w/s}}{w}\asymp\frac{m}{s+w},
+\]
+we have $\p_t\beta\leq0$ and $\beta\geq cm$. Thus for any
+orthonormal pair $e_1,e_2$, by \eqref{convex},
+\begin{equation}\label{radius_bounds}
+ \sum_{i=1}^2\Hess_g \varrho(e_i,e_i)\leq-c_*\beta,\qquad
+ |\p^j \varrho|\leq C_j\beta^j\quad (j\geq1).
+\end{equation}
+For the second bound write $v=t/s$. For $v\leq1$,
+$\log\log(1+e^v)=v+F(e^v)$ with $F$ smooth on $[0,e]$.
+For $v\geq1$, writing $\log(1+e^v)=v+\log(1+e^{-v})$ gives
+$\p_v^j\log\log(1+e^v)=O(v^{-j})$. Since $\beta\leq m/w$
+and $w<3/4$, for fixed $\gamma>0$ and $k\geq0$ we have
+\begin{equation}\label{radius_small}
+ |d r^{1/m}|\leq1,\qquad
+ \sup_{s,Y} r^\gamma\beta^k\longrightarrow0
+                         \qquad (m\to\infty).
+\end{equation}
+In particular $|dr|\leq1/6$ for large $m$. These bounds hold on
+a slightly larger collar, so $|r(x)-r(y)|\leq d_g(x,y)/6$ for
+$x,y\in Y$ with $d_g(x,y)<2R$, on decreasing $R$ at the outset.
+
+\subsection{Where to stop the continuation}
+We will require
+\begin{equation}\label{metricbound}
+ |j^1(\gamma_2^{-1}-\gamma_1^{-1})|\leq C_0r_s^2\quad\text{in }Y.
+\end{equation}
+This is automatic in (ii) and (iii). In (i) put
+\begin{equation}\label{size}
+ C=D_2-D_1,\qquad
+ \J=|j^1 C|+|j^3(U_2-U_1)|+|j^3(V_2-V_1)|.
+\end{equation}
+Two observations explain this choice. First, $\omega_j=\tr D_j/|\tr D_j|$, so $D_j$
+determines $D(g_j)$ and hence $g_j$ smoothly since $n\geq3$. Secondly the first
+order coefficients of $\A_j$ in nondivergence form are determined by $D_j$ and the
+second jets of $U_j$. Indeed $\A_j U_j=0$ and the Jacobian of $U_j$ is uniformly
+invertible. The same holds for $\A_j^\Lt$ using $V_j$. There are no constant terms.
+Thus the coefficients of $B,B^\Lt$ are $O(\J)$, without differentiating the drift.
+
+Set $p=(n+1)/2$ and extend \eqref{radius} to $s=0$ by
+$r_0=t_+^m$. Take
+\begin{equation}\label{scalechoice}
+ s_\lambda=\min\{s\in[0,1]:\J\leq r_s^p\ \text{in }Y\}.
+\end{equation}
+The minimum exists for small dilations and tends to zero, since $\J$ tends to zero
+uniformly. If it is zero, $B=0$ near zero. Otherwise $s=s_\lambda$ satisfies
+\begin{equation}\label{contact}
+ \J\leq r_s^p\quad\text{in }Y,\qquad
+ \J(y_*)=r_s(y_*)^p\quad\text{at some }y_*\in Y .
+\end{equation}
+Then \eqref{metricbound} holds since $p\geq2$. Also $w_s(y_*)\to0$. Since $y_*$ is
+not exterior and $t(y_*)\leq w_s(y_*)$, we have $y_*\in\tfrac12Y$ for small
+dilations.
+\subsection{The distance function}
+Put
+\[
+ h_j=r^{-2}\gamma_j,\qquad h=h_1,\qquad \ell=d_h(x,y),\qquad
+ \delta=r(y)\beta(y).
+\]
+For a $g$-orthonormal pair $e_1,e_2$ spanning a plane $E$,
+the formula for sectional curvature under a conformal change gives
+\begin{equation}\label{curvature}
+ r^{-2}\sec_h(E)=\sec_g(E)+\sum_{i=1}^2\Hess_g \varrho(e_i,e_i)
+       -|\Pi_{E^\perp}\nabla_g \varrho|^2\leq -c\beta .
+\end{equation}
+Here $\Pi_{E^\perp}$ is the $g$-orthogonal projection onto $E^\perp$
+and $c>0$ is independent of $m,s$ and the dilation.
+
+
+We shall use $\ell$ for $y\in Y$ and $0<d_g(x,y)\leq 10z(y)$, where
+                    $z=r^{1/18}$.
+The two properties needed here and in Section~\ref{sec_restrict}
+are $r/z=o(1)$ and $z\beta^{3/2}=o(1)$. Both follow from
+\eqref{radius_small}. Indeed,
+$z\beta^{3/2}\leq m^{3/2}(3/4)^{m/18-3/2}$ since $m>27$.
+The choice of the power $1/18$ will be explained by the estimate
+of the cutoff error in Section~\ref{sec_annulus}.
+At a fixed $y$ take coordinates $\beta(y)(\,\cdot-y)$ and multiply
+$h_j$ by the constant $\delta^2$. On a ball of fixed small radius
+these metrics are uniformly elliptic with all fixed derivatives
+bounded by \eqref{radius_bounds}. Indeed $\beta$ is comparable to
+$\beta(y)$ there since $|d(1/\beta)|\leq C_0$, and $r$ is comparable
+to $r(y)$ by integration. The straight segment has rescaled length
+$o(1)$ since $\beta(y)d_g(x,y)\leq 10\beta(y)z(y)=o(1)$, whereas a
+curve leaving the ball has length bounded below. Thus we are within a common normal radius and
+normal coordinates give
+\begin{equation}\label{short}
+ \ell=(1+o(1))d_g(x,y)/r(y),\qquad
+ |\nabla^k\ell|_{h\oplus h}\leq C_k\ell^{1-k},\quad k\geq1 .
+\end{equation}
+Here $\nabla^k$ is the $k$th covariant derivative for $h\oplus h$.
+The $o(1)$ is uniform in $s$ and the small dilation as $m\to\infty$.
+
+Identify the endpoint spaces by $h$-parallel translation and
+denote by $U^\perp$ the component normal to the joining geodesic.
+Then
+\begin{equation}\label{index}
+ \ell\,\Hess_{h\oplus h}\ell((U,V),(U,V))
+ \geq c\left(|U^\perp-V^\perp|^2+
+   \ell^2r^2\beta(|U^\perp|^2+|V^\perp|^2)\right),
+\end{equation}
+where the norms are in $h$ and $r,\beta$ are evaluated at $y$.
+Indeed by the second variation of length and \eqref{curvature}
+the left hand side is bounded below by
+\[
+ \int_0^1\big(|\mathcal Y'|^2+c\ell^2r^2\beta|\mathcal Y|^2\big)\dd t
+\]
+for the normal Jacobi field $\mathcal Y$ with endpoints
+$V^\perp,U^\perp$ along the constant speed geodesic from $y$
+to $x$ on $[0,1]$. The prime denotes covariant differentiation.
+Here the curvature bound applies along the whole segment since
+$r$ and $\beta$ are comparable to their values at $y$. In a
+parallel frame we have
+\[
+ |\mathcal Y(1)-\mathcal Y(0)|^2\leq\int_0^1|\mathcal Y'|^2\dd t,\qquad
+ |\mathcal Y(1)|^2+|\mathcal Y(0)|^2\leq4\int_0^1(|\mathcal Y|^2+|\mathcal Y'|^2)\dd t .
+\]
+Since $\ell^2 r^2\beta\leq1$, this proves \eqref{index}.
+
+We record also the error made by changing the metric at the
+second endpoint. Put $D=h_2^{-1}-h^{-1}$ there. In the $h$ norm,
+\begin{equation}\label{metricerror}
+ |D|\leq C_0r^2,\qquad
+ |\nabla^hD|+|\nabla^{h_2}-\nabla^h|\leq C_0r^3(1+\beta).
+\end{equation}
+Indeed $D=r^2(\gamma_2^{-1}-\gamma_1^{-1})$. Use
+\eqref{metricbound} and the formula for the conformal connection,
+or differentiate $D$ and use metric compatibility. These estimates
+hold also for $r=r_\sigma$, $\sigma\geq s$, since $r_\sigma\geq r_s$.
+
+\begin{proposition}\label{prop_spheres}
+Fix $R$ small, then $m$ large and finally $\lambda$ small.
+In (i) let $s=s_\lambda>0$ be as in \eqref{scalechoice} and in
+(ii) and (iii) let $0<s\leq1$ be arbitrary. Put $d_*=(t_0/2)^m/4$. Then $H$
+extends to a neighborhood of
+\begin{equation}\label{spheres}
+ \{(x,y):y\in Y,\quad \min\{d_*,2r_s(y)/3\}\leq d_g(x,y)\leq 2R\}.
+\end{equation}
+The part where $d_g\geq d_*$ is covered by
+Lemma~\ref{lem_preparation}. For exterior centers $H=0$.
+\end{proposition}
+\begin{proof}
+Decrease $\sigma$ from $1$ to $s$ and take the surfaces
+\begin{equation}\label{rho}
+       d_{r_\sigma^{-2}g}(x,y)=1/2,\qquad y\in Y .
+\end{equation}
+Write $r=r_\sigma$ and $z=r_\sigma(y)^{1/18}$. By conformal
+invariance we may check
+\eqref{mixedtest} for $h,h_2$ with defining function
+$\ell-1/2$. Take the two pairs in that test for $h,h_2$,
+but first evaluate $\Hess_{h\oplus h}\ell$ on them.
+By \eqref{index} the first contribution is nonnegative.
+In the second, $v_1$ is an $h$-unit vector normal to the
+geodesic since $|d_x\ell|_h=1$. Thus the term $|v_1^\perp|_h^2$
+alone gives a lower bound $cr^2\beta$, independently of $v_2$.
+The second components have bounded $h$-length by \eqref{metricerror},
+so changing the connection in the second factor costs
+$O(r^3(1+\beta))=o(r^2\beta)$. This proves strictness.
+
+On each $g$-ray $x=\exp_y^g(\tau\omega)$, $|\omega|_g=1$, $0<\tau\leq2R$,
+the surface \eqref{rho} is a graph
+$\tau=\tau_\sigma(y,\omega)=(1/2+o(1))r_\sigma(y)$. Indeed, for
+$0<\tau\leq10z$ the rescaling in \eqref{short} gives
+$\p_\tau\ell=(1+o(1))/r_\sigma(y)$. Any curve from $y$ leaving
+$B_g(y,10z)$ already has $h$-length greater than $1/2$ at its
+first exit by \eqref{short}. At fixed endpoints the first
+variation of length gives
+\[
+ \p_\sigma\ell=-\int_0^\ell\p_\sigma\log r_\sigma(\gamma(t))\dd t<0
+\]
+along the unit speed $h$-geodesic $\gamma$. Hence
+$\p_\sigma \tau_\sigma>0$. We have $\tau_\sigma>d_*$ both at $\sigma=1$
+and for $t\geq t_0/2$ since $w_1>1/2$ and $w_\sigma\geq t$.
+Here we take $m$ large enough that $10\sup_Y r_1^{1/18}<R/4$.
+
+Returning to the original chart, the positive depth of every
+center in $Y$ is at most $C_0\lambda$ and the original distance
+between the points is at least $c_0\lambda d_g(x,y)$ for $y\in Y$,
+$d_g(x,y)\leq2R$. Choose $A>2C_0/(c_0d_*)$ and then $\lambda$
+sufficiently small in \eqref{cone}. Prescribe the solution for
+these pairs with $d_g(x,y)>d_*/2$ and on the original cross.
+This includes a neighborhood
+of the starting face and of the part where $t\geq t_0/2$. On the
+remaining lateral faces the center is exterior. For fixed $y$,
+moving $x$ radially outwards preserves the cross. Indeed, for
+$t_0,R$ small, short rays from nonexterior centers stay in the
+collar of the original interface. Its signed $g$-distance is
+concave along these rays by strict convexity, so once a ray enters
+$W$ it stays there. For fixed $s>0$ the band
+$y\in Y$, $|\omega|_g=1$, $s\leq\sigma\leq1$ is compact.
+Remark~\ref{rem_band} in these variables gives the assertion, subtracting
+the inhomogeneous term as in
+Section~\ref{sec_cross}. We need no uniform bound on the number
+of steps as $s\to0$.
+\end{proof}
+
+In (ii) and (iii) the continuations for different $s$ agree where
+the regions in \eqref{spheres} overlap. Indeed, every point of the intersection can
+be joined to the region of fixed separation along a ray, and the
+difference is a joint solution. Hence for a fixed dilation we
+obtain a single continuation on
+\begin{equation}\label{uniontube}
+ \{(x,y):y\in Y^\circ,\quad
+       \min\{d_*,2t_+^m/3\}<d_g(x,y)<2R\}.
+\end{equation}
+
+\section{Recovery of the coefficients in Theorem~\ref{thm_local}}\label{sec_diagonal}
+Write $d=d_g(x,y)$. In expressions involving both $x$ and $y$,
+$r=r_s$, $\beta$ and $z$ are evaluated at $y$ unless otherwise
+indicated. Let $\theta=\theta_0(d/r)$, where $\theta_0$ is
+smooth, zero below 2 and one above 3. On the tube
+$\mathcal T=\{(x,y): y\in Y^\circ,\ d_g(x,y)<R\}$ set
+\begin{equation}\label{errors}
+ K=\theta H,\qquad \RR_1=\A_{1,x}K,\qquad
+ \RR_2=\A_{2,y}^\Lt K-B_y^\Lt G .
+\end{equation}
+Extend $K$ by zero towards the diagonal. Both errors vanish for exterior centers and
+are supported on $d\leq3r$. Away from the outer boundary of the tube we have
+\begin{equation}\label{commutators}
+ \RR_1=[\A_{1,x},\theta]H,\qquad
+ \RR_2=[\A_{2,y}^\Lt,\theta]H-(1-\theta)B_y^\Lt G .
+\end{equation}
+Here $[P,Q]=PQ-QP$. In particular $\RR_1$ belongs to $L^2$
+for fixed $s>0$. The last term is defined by
+transposition, moving $B_y$ onto the product of $1-\theta$ and the test. No
+derivative falls on a rough coefficient in case (ii) or (iii).
+
+\subsection{A representation by the inner error}
+For a kernel $K$ we write $(K\varphi)(x)=\int K(x,y)\varphi(y)\dd y$,
+interpreted distributionally when necessary. Only the errors in
+\eqref{errors} are extended by zero in $x$ beyond the tube into
+the larger chart.
+
+\begin{lemma}\label{inner}
+We have
+\begin{equation}\label{commutation}
+ \A_1\RR_2-\RR_1\A_2=-B,\qquad K=G\RR_1 \quad\text{on the tube}.
+\end{equation}
+The first identity is valid for the extended errors, with inputs supported in $Y^\circ$.
+\end{lemma}
+\begin{proof}
+For fixed $s>0$, $K\in H^2_{x,\rm loc}H^2_{y,\rm loc}$ since
+$K$ vanishes near the diagonal. Thus $\A_{1,x}$ and $\A_{2,y}^\Lt$
+commute on $K$ even in (iii), as is seen on product tests. Also
+$\A_{1,x}B_y^\Lt G=B_y^\Lt\Del$ since $B\varphi\in L^2_c$ and
+$\A_1G(B\varphi)=B\varphi$ for every test $\varphi$. This proves
+the first identity, which extends by zero in $x$ by the support
+of the errors.
+
+To justify multiplication on the left by $G$, fix $\varphi\in C_c^\infty(Y^\circ)$.
+By \eqref{commutators}, $\RR_2\varphi\in L^2_c$. Indeed the commutator term is
+separated and
+$|B_y((1-\theta)\varphi)|\leq C_{s,\varphi} m_0(y)$ for some $m_0\in L^2$. The bound
+\eqref{Greenbounds} and Young's inequality apply. Now
+\[
+ \A_1(\RR_2\varphi)=\RR_1(\A_2\varphi)-B\varphi\in L^2_c .
+\]
+Interior regularity gives $\RR_2\varphi\in H^2_c$. Thus
+$G\A_1(\RR_2\varphi)=\RR_2\varphi$. We obtain
+\[
+ (G\RR_1)\A_2=\RR_2+GB,\qquad \A_1(G\RR_1)=\RR_1.
+\]
+On $\mathcal T$ the difference $K-G\RR_1$ is locally in $L^2$
+by the $L^2$ bound for $G$ in the first variable. It is a joint
+solution across the diagonal and vanishes for exterior $y$.
+The tube is connected since each fiber $B_g(y,R)$ contracts
+radially to $y$ and $Y^\circ$ is connected. Unique continuation
+for the elliptic sum, after division by the two principal factors,
+gives \eqref{commutation}.
+\end{proof}
+
+\subsection{The moments}
+Let $v$ solve $\A_1^\Lt v=0$ and $u$ solve $\A_2 u=0$ in a fixed neighborhood of the
+collar. The first equality of \eqref{commutation} gives
+\begin{equation}\label{mass}
+ \A_2^\Lt(\RR_1^\Lt v)=B^\Lt v,\qquad
+ \A_1(\RR_2 u)=-Bu
+\end{equation}
+on $Y^\circ$ and $Y_0$, respectively. Indeed, test the commuted
+identity on the left by $v$ or on the right by $u$, using cutoffs
+equal to one on the relevant error supports. For the second
+identity this is possible since $\operatorname{dist}(Y_0,\p Y)>2R$
+and $3\sup r<R/2$. We have $\RR_1^\Lt v=0$ for exterior
+centers and $\RR_2 u=0$ on the ball whose $2R$-neighborhood is exterior.
+
+In (iii) local solutions belong to $W^{2,p}$ for all finite $p$. One may use such
+tests in \eqref{mass} by approximation. For the first identity use $\RR_2\varphi\in
+H_c^2$ as above. For the second, $\RR_2 u$ is in $L^2_{\rm loc}$ by the separated
+commutator and the integral bound with $|fu|$ in place of $m_0$. Approximate $u$ in
+$W^{2,p}$, $p>n$, and use $\RR_1\in L^2$. Both moments belong to $H^2_{\rm loc}$ by
+\eqref{mass} and depend only on the solutions, independently of $s$, by unique
+continuation.
+
+In (i) and (ii) we have
+\begin{equation}\label{affine_moment}
+ \RR_1^\Lt 1=\RR_2 1=0,\qquad
+ \RR_1^\Lt V_1=V_1-V_2,\qquad \RR_2 U_2=U_2-U_1,
+\end{equation}
+where $U_j=V_j=x$ in (ii). Indeed these right sides solve the equations in
+\eqref{mass} and agree on the known side. In (iii) choose nonvanishing $v,u$ as
+above and put
+\begin{equation}\label{electric_mom}
+ a=\frac{\RR_1^\Lt v}{v},\qquad b=\frac{\RR_2 u}{u}.
+\end{equation}
+Such solutions exist by solving on a fixed dilated ball with boundary value one. The
+operators after dividing by the density tend to $-\Delta$ from $W^{2,p}\cap
+W^{1,p}_0$ to $L^p$ as $\lambda\to0$. For $p>n$ the solutions
+tend to one in $C^1$. Since $1/v,1/u\in W^{2,p}_{\rm loc}$, the
+product rule and $H^1\hookrightarrow L^{2p/(p-2)}$ give
+$a,b\in H^2_{\rm loc}$ on their respective domains.
+
+\subsection{An estimate on the inner annulus}
+Set
+\[
+ M(y)^2=r^{-2}\int_{2r<d<3r}|H(x,y)|^2\dd x .
+\]
+For (ii) set $\J=|C|$. Define
+\begin{equation}\label{A_def}
+ A_s^2=1+
+ \begin{cases}
+ \displaystyle\int_Y r^{-n}\J^2\dd y &\text{in (i), (ii)},\\[4pt]
+ \displaystyle\int_{\supp\chi}r^{-n+1/4}(|a|^2+|f|^2)\dd y
+      &\text{in (iii)}.
+ \end{cases}
+\end{equation}
+\begin{proposition}\label{prop_trace}
+With the choices in Proposition~\ref{prop_spheres}, we have
+\begin{equation}\label{annulus_est}
+                    \|\chi M\|_{L^2(Y)}\leq C_m A_s .
+\end{equation}
+Here $C_m$ is independent of $s$ and, in (i), of the small dilation.
+\end{proposition}
+We defer the proof to Sections~\ref{sec_restrict} and \ref{sec_annulus}. The
+significance of the gain $1/4$ is that in (iii) we will only subtract values in the
+following test.
+
+\subsection{Subtracting the moments}
+In the linearized metric problem the errors annihilate affine
+functions. We first reduce the other two cases to a similar
+cancellation. In (i) put $TF=dF(X)$ and $SF=dF(Y')$, where
+the complex vector fields $X,Y'$ are defined by
+\[
+       TU_2=U_2-U_1,\qquad SV_1=V_2-V_1.
+\]
+The Jacobians of $U_2,V_1$ tend to the identity. In (ii) put
+$S=T=0$. In (iii) let $T$ be multiplication by $b$ and $S$
+multiplication by $-a$. By \eqref{affine_moment} and \eqref{electric_mom},
+$\RR_1^\Lt+S$ and $\RR_2-T$ annihilate, respectively,
+\[
+ \begin{cases}
+ (1,V_1),\ (1,U_2)&\text{in (i) and (ii)},\\
+ v,\ u&\text{in (iii)} .
+ \end{cases}
+\]
+Thus on $Y_0$ we have by \eqref{commutation}
+\begin{equation}\label{effective}
+ \E:=B+\A_1 T+S^\Lt\A_2
+       =(\RR_1+S^\Lt)\A_2-\A_1(\RR_2-T).
+\end{equation}
+We shall estimate the right hand side and read off the coefficients
+on the left. Let $l$ be the order of the jet to be subtracted,
+so $l=1$ in (i), (ii) and $l=0$ in (iii).
+
+\begin{lemma}\label{lem_tests}
+Write $\E=\sum_{|\gamma|\leq3}e_\gamma\p^\gamma$, where
+$\gamma$ is a multi-index and $e_\gamma$ is a distribution.
+For every $\varphi\in C_c^\infty(Y_0)$ and $r_\varphi=\sup_{\supp\varphi} r$,
+\begin{equation}\label{quadratic}
+          |\langle e_\gamma,\varphi\rangle|
+           \leq C_m r_\varphi^{n/2+l} A_s\|\varphi\|_{C^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+It suffices to prove the bound for $\E F$ with $F$ a monomial
+of degree at most three. Indeed, by expanding $(x-z)^\gamma$,
+\[
+ \gamma!\, e_\gamma(z)=
+ \sum_{\nu\leq\gamma}\binom{\gamma}{\nu}(-z)^{\gamma-\nu}
+                         (\E x^\nu)(z).
+\]
+This polynomial identity holds in distributions. Multiplication
+by the coordinate polynomials preserves support and changes the
+$C^2$ bound by a fixed factor. In (i) and (ii) let $I_z^V\varphi$
+be the linear combination of $1$ and the components of $V_1$ matching
+the value and differential of $\varphi$ at $z$. Define $I_z^U F$ using $(1,U_2)$. In
+(iii) put
+\[
+ I_z^V\varphi(x)=\varphi(z)v(x)/v(z),\qquad
+ I_z^U F(y)=F(z)u(y)/u(z).
+\]
+In the first term on the right of \eqref{effective} subtract
+$I_y^V\varphi$ from $\varphi$, and in the second subtract $I_x^U F$
+from $F$. Both interpolants are finite sums of products of a
+function of $x$ and a function of $y$, so the cancellations
+above apply term by term. The terms involving $S^\Lt$ and $T$ in \eqref{effective}
+give zero, since $S$ acts on the first remainder in $x$ and
+$T$ on the second in $y$, and the corresponding jets through
+order $l$ vanish on the diagonal. 
+We obtain
+\begin{align*}
+ \langle\E F,\varphi\rangle
+ &=\langle\RR_1,(\A_2 F)(y)(\varphi(x)-I_y^V\varphi(x))\rangle\\
+ &\quad-\langle\RR_2,(\A_1^\Lt\varphi)(x)(F(y)-I_x^U F(y))\rangle .
+\end{align*}
+Here we cut off $F$ away from the error supports over $\supp\varphi$.
+In (iii) the second pairing is well defined even though
+$\A_1^\Lt\varphi$ need only be bounded. Indeed its separated
+part is in $L^2$ and the remaining kernel is
+$-(1-\theta)J(y)f(y)G(x,y)$, which is locally integrable.
+
+In the variable of interpolation both remainders and their first derivatives on the
+annulus are bounded by $C_F r^{1+l-j}\|\varphi\|_{C^2}$ for $j=0,1$, including the
+factors in the other variable. Move the commutators in \eqref{commutators} onto
+these functions. Their first and zeroth order coefficients are
+$O(r^{-1})$ and $O(r^{-2})$, respectively, since $|\p^j\log r|\lesssim\beta^j$
+for $j=1,2$ and $r\beta=o(1)$. Using the definition of $M$ and the Cauchy--Schwarz inequality in
+$x$, we bound the contribution of the commutators by
+\[
+ C_F\|\varphi\|_{C^2}\int_{\{\chi=1,\ r\leq2r_\varphi\}} r^{n/2+l}M(y)\dd y .
+\]
+Indeed either $x$ or $y$ belongs to $\supp\varphi$, and $r(y)\leq r_\varphi+d/6$ in the
+former case. No derivative falls on the factor in the other variable.
+
+For the remaining term of $\RR_2$ move $B_y$ onto the product containing $1-\theta$.
+In (i) and (ii) the bounds above extend to $j=2$, and $\int_{d\leq3r}|G|\dd
+x\lesssim r^2$. Thus this term is bounded by
+\[
+ C_F\|\varphi\|_{C^2}\int_{\{\chi=1,\ r\leq2r_\varphi\}}r^2\J\dd y .
+\] In (iii) there is no differentiation and the corresponding bound uses
+$r^{1+2\alpha}|f|$ by \eqref{Greenbounds}. Apply Cauchy--Schwarz, \eqref{A_def} and
+\eqref{annulus_est}. This proves the assertion.
+\end{proof}
+
+\subsection{The two linearized problems}
+Fix the dilation. In \eqref{A_def} the functions under the
+integrals vanish for $\psi<0$ and are independent of $s$ apart
+from the weights, by \eqref{mass} and unique continuation.
+Write $\mu=n$ in (ii) and $\mu=n-1/4$ in (iii). We need
+$(n+2l)t_*>\mu t_0$ with $t_*<t_0$. Since $l=0$ in (iii),
+it is precisely the gain $1/4$ that leaves room to choose
+\[
+               (1-1/(4n))t_0<t_*<t_0 .
+\]
+This choice works also in (ii), where $l=1$. Take a connected
+neighborhood $V\Subset Y_0$ of zero with $\psi<t_0-t_*$.
+Then $t<-t_*$ in $V$ and $t\geq-t_0$ on the supports in
+\eqref{A_def}. Hence
+\[
+ (\sup_V r_s)^{n+2l}A_s^2\leq
+ C_m r_s(-t_*)^{n+2l}\big(1+r_s(-t_0)^{-\mu}\big)\longrightarrow0
+\]
+as $s\downarrow0$, since $r_s(-L)\sim s^m e^{-mL/s}$ for $L>0$.
+By Lemma~\ref{lem_tests} all coefficients of $\E$ vanish on $V$.
+
+In (ii), $\E=B=-C^{ik}\p_{ik}$, whence $C=0$. In (iii) the
+original metrics satisfy $g_1=g_2$. Dividing by their volume
+density gives
+\[
+             fF+P_1(bF)-aP_2 F=0
+\]
+for every smooth $F$. The second order terms give $b=a$. The
+first order terms now reduce to
+$-2\langle da+ia(A_1-A_2),dF\rangle_{g_1}$, whence
+\[
+                   d_{A_1-A_2}a=da+ia(A_1-A_2)=0 .
+\]
+This equation implies $a\in C^\infty(V)$ by iteration. Since
+$a=0$ on $V\cap W$, integration along paths gives $a=0$ in $V$.
+Taking $F=1$ now gives $f=0$.
+
+\begin{remark}
+In both linearized problems the continued kernel is locally
+integrable across the diagonal before we conclude that the
+coefficient vanishes. Indeed, shrink $V$ if necessary so that
+the continuations cover the punctured product and agree there.
+Cauchy--Schwarz and \eqref{annulus_est} give
+\[
+ \int_V\int_{2r_s<d<3r_s}|H|\dd x\dd y
+ \leq C_m(\sup_V r_s)^{1+n/2} A_s\leq C_m e^{-c_m/s},
+\]
+by the preceding choice of $t_*$. Integrate over $0<s<1$ with
+respect to $\dd s/s^2$. Since $0<s^2\p_s\log r_s\leq
+m(s+|t|)\leq 2m$ on $V$, the set of $s$ for which $2r_s<d<3r_s$
+has $\dd s/s^2$-measure at least $\log(3/2)/(2m)$ for every
+sufficiently small $d>0$. The assertion follows by Tonelli's theorem.
+\end{remark}
+
+\subsection{The point of contact}
+We return to (i). Recall that $m$ is even and $m/2>n+5$. Suppose
+\eqref{contact} holds with $s=s_\lambda>0$ along a sequence
+$\lambda\to0$. Then $A_s$ is bounded since $2p=n+1$. In this
+subsection jets without a base point are taken at $y_*$ and
+little $o$ refers to $\lambda\to0$ with $m$ fixed. Put
+\[
+ \eps=w_s(y_*),\qquad d_0=\eps^{mp}=\J(y_*).
+\]
+Since $y_*\in\tfrac12Y$ and $\eps\to0$, the ball
+$B(y_*,\eps)$ lies in $Y_0$ for small $\lambda$, and
+$\sup_{B(y_*,\eps)}r\leq C_m\eps^m$ by \eqref{radius_small}.
+
+We first pass from the weak estimate of Lemma~\ref{lem_tests}
+to a pointwise bound. For every coefficient of $\E$ we have
+\begin{equation}\label{smalltests}
+                      |j^3 e_\gamma(y_*)|=o(d_0).
+\end{equation}
+Indeed, take $\eta\in C_c^\infty(B(0,1))$ such that $\int \eta P=P(0)$
+for all polynomials of degree at most $mp$. Such a signed test
+exists by finite dimensionality. In \eqref{quadratic} take the
+derivatives through order three of
+$\eps^{-n}\eta((x-y_*)/\eps)$. Taylor expansion of the corresponding
+derivatives of $e_\gamma$, uniformly smooth under dilation, bounds
+the left hand side of \eqref{smalltests} by
+\[
+ C_m\big(\eps^{m(1+n/2)-n-5}+\eps^{mp+1}\big)=o(d_0),
+\]
+since $m/2>n+5$.
+
+At $y_*$ we have $|j^3 X|+|j^3Y'|=O(d_0)$ by \eqref{contact}.
+We claim that $|j^2X|+|j^2Y'|=o(d_0)$. Indeed, the jets of
+$U_2-U_1,V_2-V_1$ vanish on $\{\psi=0\}\subset\overline W$.
+Keeping $z'$ fixed, integrate their derivatives of order at
+most two from $\psi=0$ to $\psi(y_*)$. This segment stays in
+$\tfrac12Y$ since $y_*\in\tfrac12Y$. By \eqref{contact} the
+resulting bound is a constant times
+\[
+ \int_0^{\psi(y_*)}r_s(v-t_0)^p\dd v
+ \leq\frac{r_s(y_*)^p}{p\beta(y_*)}=o(d_0).
+\]
+Here $\beta$ is decreasing along the normal and
+$\beta(y_*)\asymp m/(s_\lambda+\eps)\to\infty$.
+This proves the claim. Also $|j^3\Re X|=o(d_0)$ since
+$U_2-U_1$ is purely imaginary and $dU_2\to I$ smoothly.
+
+\smallskip\noindent\textit{The cubic terms.}
+The two vector fields enter the third order part of \eqref{effective}
+with opposite signs. In fact the coefficient of $\p_i^3$, with
+no summation, is
+\[
+                   D_2^{ii}Y'{}^i-D_1^{ii}X^i .
+\]
+Since $D_j\to I$ smoothly and the three-jets of the fields are
+$O(d_0)$, \eqref{smalltests} gives
+\begin{equation}\label{fielddiff}
+                   |j^3(Y'-X)|=o(d_0).
+\end{equation}
+
+\smallskip\noindent\textit{The quadratic terms.}
+Write $(\p X)^i{}_j=\p_j X^i$, $\Div X=\p_i X^i$ and use
+$\Lt$ for matrix transpose. The second order part of $\E$ is a
+symmetric matrix contracting the Hessian. Its entries satisfy
+\eqref{smalltests}. Expanding
+\eqref{effective} and using
+\eqref{fielddiff} yields, through two derivatives at $y_*$,
+\begin{equation}\label{second}
+              C=(\Div X)I-\p X-(\p X)^\Lt+o(d_0).
+\end{equation}
+Indeed $B$ contributes $-C$, $\A_1T$ contributes
+$-D_1^{ik}\p_kX^j-D_1^{jk}\p_kX^i$ and $S^\Lt\A_2$ contributes
+$(\Div Y')D_2^{ij}$ up to terms containing undifferentiated
+fields. These terms are negligible through two derivatives.
+In the other terms we may replace $D_j$ by $I$ by smooth convergence.
+In particular $|j^1 C|=o(d_0)$ and $|j^2 C|=O(d_0)$.
+
+The matrix $D_j/\tr D_j$ is real. Subtracting these two real
+matrices and taking imaginary parts gives
+\[
+ 0=\Im\left(\frac{1}{\tr D_2}
+             \left(C-\frac{\tr C}{\tr D_1}D_1\right)\right).
+\]
+Since $|j^2 C|=O(d_0)$ we may replace both $D_j$ in the
+coefficients by $I$ at a cost $o(d_0)$ through two derivatives.
+By \eqref{second} this says precisely that
+$|j^2\mathcal K_I(\Im X)|=o(d_0)$, where
+$\mathcal K_I Z=\p Z+(\p Z)^\Lt-\frac2n(\Div Z)I$
+is the conformal Killing operator for the Euclidean metric $I$.
+Lemma~\ref{lem_cubic} and the bounds for $j^2 X$ and $j^3\Re X$
+give $|j^3 X|=o(d_0)$. By \eqref{fielddiff} the same holds for $Y'$.
+Together with $|j^1 C|=o(d_0)$ and the definitions of $S,T$,
+this contradicts $\J(y_*)=d_0$. Consequently $s_\lambda=0$
+for all sufficiently small dilations. This completes the proof
+of Theorem~\ref{thm_local} subject to Proposition~\ref{prop_trace}.
+
+\section{An estimate on the product manifold}\label{sec_restrict}
+When $h_1=h_2=h$, the hypersurface $\{\ell=1\}$ is characteristic
+for the difference of the two Laplacians
+$\Delta_{h,x}-\Delta_{h,y}$. We use a tangential multiplier giving
+a nonnegative boundary term and a radial multiplier vanishing there.
+
+
+As in Section~\ref{sec_spheres}, let $d=d_g(x,y)$, $z=r(y)^{1/18}$
+and $\ell=d_h(x,y)$. We work on
+\[
+ \Omega_s=\{(x,y):y\in Y^\circ,\ \ell>1,\ d<4z\},
+ \qquad k=n-\tfrac12,\quad W_0=\ell^k .
+\]
+By \eqref{short} and \eqref{radius_small}, $r/z=o(1)$ and
+$\ell r\beta^{3/2}\leq(4+o(1))z\beta^{3/2}=o(1)$. The two integrations by parts use $k>1$
+and $k>n-2$, respectively. The gap $n-k=1/2$ will be used in
+Section~\ref{sec_annulus}. Here $o(1)$ tends to zero as
+$m\to\infty$, uniformly in $s$ and the allowed
+dilations. Write $L_1=(\omega_1J_1)^{-1}\A_1$ and
+$L_2=(\omega_2J_2)^{-1}\A_2^\Lt$, with leading terms
+$-\Delta_{g_1}$ and $-\Delta_{g_2}$, respectively.
+
+\begin{proposition}\label{prop_energy}
+Assume that \eqref{metricbound} holds. For $m$ sufficiently
+large and $V\in H^2(\Omega_s)$ supported away from $d=4z$
+and the lateral faces $y\in\p Y$, we have
+\begin{equation}\label{energy}
+ \int W_0\beta (|\p_{x,y}V|^2+d^{-2}|V|^2)\dd x\dd y
+ \leq C_0\int W_0(|L_{1,x}V|^2+|L_{2,y}V|^2)\dd x\dd y .
+\end{equation}
+No condition is imposed at $\ell=1$.
+\end{proposition}
+\begin{proof}
+We use the product measure $d\mu=dV_h(x)dV_{h_2}(y)$.
+For a smooth real $u$ with the same support restrictions as $V$,
+put $p=\nabla_{h,x}u$ and $q=\nabla_{h,y}u$. Both gradients are
+taken in $h=h_1$ and identified by $h$-parallel translation along
+the joining geodesic. Put $\eta=\ell r\sqrt\beta$ and
+\begin{align*}
+ N^2&=\int\frac{W_0}{\ell^2}
+       \big(|p+q|^2+\eta^2(|p|^2+|q|^2)\big)\dd\mu ,\\
+ F^2&=\int W_0\big(|\Delta_{h,x}u|^2+|\Delta_{h_2,y}u|^2\big)\dd\mu .
+\end{align*}
+We shall prove $N\leq C_0F$. Integrals below are in $d\mu$.
+\smallskip\noindent\textit{The tangential derivative.}
+The distance in the first metric provides an exact tangential multiplier even for
+unequal metrics. Set
+\[
+ \alpha_0=|d_y\ell|_{h_2}^2,\quad
+ \mathsf A=\alpha_0 h_x^{-1}\oplus(-h_{2,y}^{-1}),\quad
+ \mathsf P u=\Div_\mu(\mathsf A\,du),\quad X_\ell=\mathsf A\,d\ell,\quad w=\ell^{k-1}.
+\]
+Then $d\ell(X_\ell)=0$. The connection, divergence $\Div_\mu$, norm of
+$d\ell$ and induced surface measure $dS$ below refer to
+$h\oplus h_2$. Integration by parts gives
+\begin{align}
+ -2\int w(X_\ell u)\mathsf P u
+ &=2\int_{\ell=1}w|X_\ell u|^2\,\frac{dS}{|d\ell|}
+ +\int \frac{W_0}{\ell^2}\mathcal Q(du), \label{rellich}\\
+ \mathcal Q(du)&=2(k-1)|X_\ell u|^2+2\ell\Hess\ell(\mathsf A du,\mathsf A du)
+ -\ell(\Div_\mu X_\ell) \mathsf A(du,du)\notag\\
+ &\hspace{12mm}+O(\ell|\nabla \mathsf A|)|du|^2.\notag
+\end{align}
+The error term in the last line of \eqref{rellich} is precisely
+\[
+  2\ell(\nabla_{\mathsf A du}\mathsf A)(d\ell,du)-\ell(\nabla_{X_\ell} \mathsf A)(du,du).
+\]
+Indeed, in differentiating $X_\ell u$ one uses
+\[
+ 2\Hess u(X_\ell,\mathsf A du)=X_\ell(\mathsf A(du,du))-(\nabla_{X_\ell} \mathsf A)(du,du).
+\]
+Integration of $wX_\ell(\mathsf A(du,du))$ gives no boundary term since
+$d\ell(X_\ell)=0$. The first integration by parts gives the positive
+boundary term in \eqref{rellich} since the outward conormal is
+$-d\ell/|d\ell|$.
+
+We can replace $h_2$ by $h$ in $\mathcal Q$ with error
+$O(r^2)(|p|^2+|q|^2)$. Indeed $\alpha_0-1=D(d_y\ell,d_y\ell)$,
+so \eqref{metricerror}, \eqref{short} and $\ell r\beta=o(1)$ give
+\[
+ |\alpha_0-1|+\ell|d\alpha_0|\leq C_0 r^2 .
+\]
+The change of connection in $\ell\Hess\ell$ costs at most
+$C_0\ell r^3(1+\beta)=o(r^2)$, and the same estimates apply
+to $\ell\Div_\mu X_\ell$. This proves the assertion. The integrated
+error is $o(1)N^2$ since $r^2/\eta^2\leq1/\beta$.
+
+For equal metrics $X_\ell u$ is the longitudinal component of $p+q$ and the Hessian acts
+on $(p,-q)$. The remaining divergence term is small. At either endpoint
+$\Delta_h\ell=(n-1)/\ell+O(\ell\delta^2)$ by normal coordinates at the scale of
+\eqref{short}, with $\delta=r\beta$. Hence
+\[
+ \ell|\Delta_{h,x}\ell-\Delta_{h,y}\ell|
+ \leq C_0\ell^2\delta^2=o(\eta),\qquad
+ \big||p|^2-|q|^2\big|\leq |p+q|(|p|+|q|).
+\]
+Since $\ell^2\delta^2/\eta=\ell r\beta^{3/2}=o(1)$,
+the divergence term is bounded after integration by $o(1)N^2$.
+In the equal metric case the Hessian term in \eqref{rellich}
+bounds $|p^\perp+q^\perp|^2$ and
+$\eta^2(|p^\perp|^2+|q^\perp|^2)$ by \eqref{index}, while $|X_\ell u|^2$
+controls the longitudinal component of $p+q$. The missing
+component is the relative radial derivative. On the left of \eqref{rellich}, $|X_\ell u|\leq |p+q|+C_0r^2(|p|+|q|)$ and
+\[
+ \mathsf P u=\alpha_0\Delta_{h,x}u-\Delta_{h_2,y}u+
+              \langle d_x\alpha_0,d_xu\rangle_h .
+\]
+The last term has $L^2(W_0d\mu)$ norm $o(1)N$. Cauchy--Schwarz therefore gives
+\begin{equation}\label{tangential}
+ \int \frac{W_0}{\ell^2}(|p+q|^2+\eta^2|p^\perp|^2)
+ \leq C_0 NF+o(1)N^2 .
+\end{equation}
+
+\smallskip\noindent\textit{The radial derivative.}
+Hold $y$ fixed. Use the vector field $Y_1=(W_0-1)\nabla_{h,x}(\ell^2/2)$, which
+vanishes on the inner boundary. Since $\Hess_x(\ell^2/2)=h+O((\ell\delta)^2)$,
+integration by parts with respect to $dV_h(x)$ gives
+\begin{align*}
+ -2\int (Y_1u)\Delta_{h,x}u
+  &=\int \big(((k-n+2)W_0+n-2)|p|^2-2kW_0|p^\perp|^2\big)\\
+  &\quad+\int O(W_0(\ell\delta)^2)|p|^2 .
+\end{align*}
+Indeed, for fixed $y$ the integrand is
+$(\mathcal L_{Y_1}h-(\Div_{h,x}Y_1)h)(p,p)$. Multiply the
+identity by $r^2\beta$ before integrating in $y$. The left hand
+side is bounded in absolute value by $2(\sup\eta)NF$, since
+$|Y_1|_h\leq W_0\ell$. As $k>n-2$ and $\ell\delta=o(1)$,
+\[
+ \int W_0 r^2\beta|p|^2
+ \leq C_0\left((\sup\eta)NF+\int\frac{W_0}{\ell^2}
+                 \eta^2|p^\perp|^2\right).
+\]
+Using $|q|^2\leq2|p+q|^2+2|p|^2$ and $\sup\eta=o(1)$,
+we obtain from \eqref{tangential} that
+$N^2\leq C_0 NF+o(1)N^2$, whence $N\leq C_0 F$.
+
+Finally
+\[
+ \Div_{h,x}(W_0\nabla_{h,x}\log\ell)
+       =(k+n-2+O((\ell\delta)^2))W_0/\ell^2 .
+\]
+The inner flux is negative. Multiplying by $r^2\beta |u|^2$
+and integrating, we obtain
+\[
+ \int W_0 r^2\beta\ell^{-2}|u|^2
+ \leq C_0\int W_0 r^2\beta\ell^{-1}|u||p|.
+\]
+By Cauchy--Schwarz and the preceding estimate this gives
+\begin{equation}\label{hardy}
+ \int W_0 r^2\beta (|p|^2+|q|^2+\ell^{-2}|u|^2)\leq C_0 F^2 .
+\end{equation}
+Apply the estimate to real and imaginary parts.
+
+\smallskip\noindent\textit{Returning to the equations.}
+Put $R_1=e^\phi r$, so $h_j=R_1^{-2}g_j$, and let
+$a=(n-2)/2$, $b=\log R_1$. For each $j$ write
+$L_j=-\Delta_{g_j}+Z+Q$, suppressing the index on the
+lower order coefficients. The product rule gives
+\[
+ \begin{aligned}
+ R_1^{a+2}L_j R_1^{-a}&=-\Delta_{h_j}+\widetilde Z+\widetilde Q,\\
+ \widetilde Z&=R_1^2 Z,\\
+ \widetilde Q&=R_1^2(Q+a\Delta_{g_j} b-a^2|db|_{g_j}^2-aZ(b)).
+ \end{aligned}
+\]
+Thus $|\widetilde Z|_{h_j}\leq C_0 r$ and
+$|\widetilde Q|\leq C_0\delta^2$ by \eqref{radius_bounds}.
+When $n=2$ no conjugation is needed. By \eqref{hardy} the sum
+of the squared weighted norms of the lower order terms is at most
+\[
+ C_0\sup(\beta^{-1}+\ell^2r^2\beta^3)F^2=o(1)F^2 .
+\]
+Consequently the two conjugated operators may replace the
+Laplacians on the right of \eqref{hardy}. Take
+$u=(R_1(x)R_1(y))^a V$. Since $R_1(x)\asymp R_1(y)\asymp r$
+and $d\mu\asymp r^{-2n}\dd x\dd y$, the powers of $r$ cancel
+on the right by $2(a+2)+2a=2n$. On the left the derivatives of
+the conjugating factor introduce terms bounded by
+$C_0 W_0\beta^3|V|^2$ in coordinate measure. These are absorbed
+by the term with $d^{-2}$ since $d\beta=o(1)$. We obtain
+\eqref{energy}, first for smooth $V$ and then by approximation
+in $H^2$ for fixed $s>0$.
+\end{proof}
+
+\section{The annulus estimate. Proof of Proposition~\ref{prop_trace}}\label{sec_annulus}
+Recall that $z=r^{1/18}$ and $k=n-1/2$. We cut off the kernel at
+distance $z$ and use \eqref{commutation} to estimate the resulting
+error in terms of the kernel at distance comparable to $r$.
+We have $L_{1,x}H=0$ and $L_{2,y}H=F_0$, where
+$F_0=(\omega_2 J_2)^{-1}B_y^\Lt G$. By \eqref{Greenbounds}
+and Section~\ref{sec_spheres},
+\[
+ |F_0|\leq C
+ \begin{cases}
+ d^{-n}\J(y) &\text{in (i), (ii)},\\
+ d^{2\alpha-n}|f(y)| &\text{in (iii)} .
+ \end{cases}
+\]
+
+\subsection{Cutting off the kernel}
+Let $\xi$ be smooth, one below 1 and zero above 2. In
+Proposition~\ref{prop_energy} take $V=\chi(y)\xi(d/z)H$. On
+$\Omega_s$ we have $d>2r/3$ by \eqref{short}, so $H$ is defined
+there by \eqref{spheres}. On $2r<d<3r$ we have $\ell>1$ and $\xi=1$.
+Thus the left side
+controls $\|\chi M\|_2^2$, where $\|\cdot\|_2$ is the norm in
+$L^2(Y,\dd y)$. On $\supp d\chi$ either the center is exterior, or
+$t>t_0/2$, $r\geq(t_0/2)^m$ and $d>2r/3>d_*$. In the latter case
+the weights and cutoff derivatives are bounded by $C_m$. Thus
+derivatives of $\chi$ cost at most $C_m$ by Lemma~\ref{lem_preparation},
+uniformly in the small dilation in (i).
+
+The source on $d<4z$ contributes at most $C_m A_s^2$.
+Indeed, $W_0\asymp(d/r)^k$ and integration in the radial variable
+$\tau$ gives in (i), (ii)
+\[
+ r^{-k}\int_{2r/3}^{4z}\tau^{k-n-1}\dd\tau\leq C r^{-n}.
+\]
+In (iii) we obtain
+$r^{-k}\int_0^{4z}\tau^{k+4\alpha-n-1}\dd\tau
+\leq C r^{-k}$ since $k+4\alpha>n$ even when $n=2$.
+
+Since $|\p^j\log z|\leq C_j\beta^j$ and $z\beta=o(1)$, we have
+$|\p^j\xi(d/z)|\leq C z^{-j}$ on $z<d<2z$ for $j=1,2$.
+On $D_z=\{z/2<d<3z\}$ put $w_0=(z/r)^k z^{-2}$. Then
+$|\p\log w_0|\leq C/z$. Test $(L_{1,x}+L_{2,y})H=F_0$ against $\chi^2
+w_0\xi_1(d/z)^2\overline H$ in the original metric volumes, where $\xi_1$ is
+supported in $(1/2,3)$ and one on $[1,2]$. Integration by parts and taking real
+parts bound the gradient error on the transition by
+\[
+ C_m+C\int_{D_z}\chi^2 w_0(z^{-2}|H|^2+z^2|F_0|^2)\dd x\dd y .
+\]
+Here first derivatives of $H$ on the right of the integration by parts are absorbed
+by half the positive gradient form. Thus
+\begin{equation}\label{outer}
+ \|\chi M\|_2^2\leq C_m A_s^2+
+ C\int_{D_z}\chi^2 (z/r)^k z^{-4}|H|^2\dd x\dd y .
+\end{equation}
+
+\subsection{The intermediate annulus}
+In (i), (ii) put $v=1$, $a=0$. In (iii) use $v,a$ from \eqref{electric_mom}. Thus
+$\RR_1^\Lt v=av$ in every case. For $d(x,y)\asymp z$ put
+\[
+    R_x(w,y)=G(x,w)-G(x,y)\frac{v(w)}{v(y)} .
+\]
+Since $K=G\RR_1$ by Lemma~\ref{inner} and $K=H$ here, we have
+\begin{equation}\label{one_value}
+ H(x,y)=a(y)G(x,y)+\langle\RR_1(\cdot,y),R_x(\cdot,y)\rangle .
+\end{equation}
+The pairing is integration in $w$ with respect to $\dd w$ without
+conjugation. Only the cancellation $R_x(y,y)=0$ is needed, even
+in (i) and (ii).
+Indeed, for $d(w,y)<3r$ we have $d(x,w)\asymp z$. By
+\eqref{Greenbounds} and $2\alpha\geq1$,
+\[
+ |G(x,w)|+z|\p_wG(x,w)|\leq Cz^{2\alpha-n}\leq Cz^{1-n}.
+\]
+Since $v$ is $C^1$ and bounded away from zero, subtraction at $w=y$ gives
+\[
+ |R_x(w,y)|+r|\p_wR_x(w,y)|\leq Crz^{-n}.
+\]
+In \eqref{one_value} move the commutator in \eqref{commutators}
+onto $R_x(\cdot,y)$ and use
+$\int_{2r<d<3r}|H|\dd x\leq C r^{1+n/2}M(y)$. We obtain
+\[
+   |H(x,y)|\leq C z^{-n}\big(|a(y)|+r^{n/2}M(y)\big).
+\]
+The volume of the annulus in the first variable is $O(z^n)$.
+Thus the last term in \eqref{outer} is bounded by
+\[
+ C\int_Y\chi^2 r^{n-k}z^{k-n-4}
+                 \big(r^{-n}|a|^2+M^2\big)\dd y .
+\]
+This explains our choice of the intermediate radius. Indeed,
+\[
+              r^{n-k}z^{k-n-4}=r^{1/2}z^{-9/2}=r^{1/4}.
+\]
+The term with $a$ is bounded by $C_m A_s^2$ by \eqref{A_def}.
+In (i) the coefficient of $r^{1/4}M^2$ is uniform in $m$ and
+the small dilation. Indeed, it uses only $C_0$ in \eqref{energy},
+the uniform coefficient and cutoff bounds, $W_0\asymp(d/r)^k$
+and \eqref{Greenbounds}. The latter is uniform under
+\eqref{dilation} since $\lambda^{n-2}(\lambda z)^{2-n}=z^{2-n}$.
+The bounds from Lemma~\ref{lem_preparation} on $\supp d\chi$
+enter only the additive term $C_m A_s^2$. Thus we may choose
+$m$ so large that $C_0\sup_Y r^{1/4}<1/2$ by \eqref{radius_small}
+and absorb the term with $M^2$ on the left of \eqref{outer}.
+
+In (ii) and (iii) the dilation is fixed.
+On $r<r_{\rm c}$, with $r_{\rm c}>0$ sufficiently small,
+the term with $M^2$ is absorbed in the left hand side of
+\eqref{outer}. For $r\geq r_{\rm c}$ the annuli over $\supp\chi$
+lie in the compact subset
+\[
+ y\in\supp\chi,\qquad 2\max\{r_{\rm c},t_+^m\}\leq d\leq3\sup_Y r_1
+\]
+of \eqref{uniontube}. Their contribution is bounded independently
+of $s$ by local square integrability there. This proves
+Proposition~\ref{prop_trace} and completes the proof of
+Theorem~\ref{thm_local}.
+
+\section{The nonlinear problem. Proof of Theorem~\ref{thm_main}}\label{sec_global}
+\subsection{The boundary relation}
+Write $P=P_{g,A,q}$ and $P_j=P_{g_j,A_j,q_j}$. The Dirichlet
+realization $P_D:H^2(M)\cap H^1_0(M)\to L^2(M)$ has index zero,
+being a compact perturbation of the Dirichlet Laplacian. If $v\in L^2$
+annihilates its range, put $T=P+\Delta_g$ and $R_0=(-\Delta_g)_D^{-1}$.
+Testing on $R_0F$ gives $v=-R_0T^\top v$, first in $H^1_0$ since
+$T^\top v\in H^{-1}$, then in $H^2$. Thus the annihilator is the
+Dirichlet kernel of $P^\top$, the converse following from Green's formula
+\[
+ \int_M\big((Pu)v-u P^\top v\big)\dd V_g
+   =\int_{\p M}\big(u\,\mathcal N_{g,-A}v-v\,\mathcal N_{g,A}u\big).
+\]
+Subtracting an extension of the trace and applying the Fredholm
+alternative, we see that $f\in C_c^\infty(\Gamma)$ is admissible
+precisely when it annihilates the normal densities of this kernel
+on $\Gamma$. This gives finitely many conditions against smooth densities.
+
+Let $u$ solve $P_1u=0$ and $v$ solve $P_2^\top v=0$ with
+traces in $C_c^\infty(\Gamma)$. By the inclusion of the Cauchy
+data sets we may replace $u$ by a solution on $M_2$ with the
+same data. Green's formula gives
+\begin{equation}\label{pair_boundary}
+ \int_\Gamma\big(v\,\mathcal N_{g_1,A_1}u-
+                       u\,\mathcal N_{g_2,-A_2}v\big)=0.
+\end{equation}
+
+
+\subsection{Boundary determination}\label{sec_boundary}
+We show that after gauge transformations the full boundary
+jets of $g,A,q$ agree on $\Gamma$ in boundary normal coordinates.
+For the boundary determination of the metric and a unitary
+connection by factorization see \cite{LU,Cekic}. For the conformal
+gauge at the boundary see also \cite{DKSU,LLSconf}. We give a
+direct argument, in order to treat complex $A$ and to allow
+zero to be a Dirichlet eigenvalue.
+
+In boundary normal coordinates $(x',t)$, with $t$ the inward
+distance, write $A=A_\parallel+A_t\dd t$, where $A_\parallel$
+is tangential. By a positive conformal gauge with $c|_{t=0}=1$
+and $\p_t c|_{t=0}=0$, arrange that $\Re q$ is flat on the boundary,
+that is, all its normal derivatives, including the value, vanish.
+In fact, solving
+$(-\Delta_g+\Re q)c=O(t^\infty)$ determines the normal Taylor coefficients
+successively. Borel extension in a collar and a cutoff to one give a positive smooth
+function. In the new boundary normal coordinates set $A_t=0$ by solving
+$\p_t\kappa=-iA_t\kappa$ with $\kappa=1$ at $t=0$. The exponential of the cutoff
+integral extends the gauge. Both changes preserve the data.
+
+Identify the two collars by their boundary normal coordinates
+$(x',t)$ and write $g_j=dt^2+h_j$, $J_j=\sqrt{\det h_j}$.
+For functions $w,z$ supported in this chart put
+\[
+ \mathcal B_j(w,z)=
+ \int J_j\big[g_j^{-1}(dw+iA_jw,dz-iA_jz)+q_jwz\big]\dd x'\dd t .
+\]
+We use \eqref{pair_boundary} with two solutions concentrated near
+the boundary. The advantage of taking the difference of the two
+forms is that only the leading amplitudes will be needed at
+every step of the induction.
+
+\smallskip\noindent\textit{Construction of the solutions.}
+Fix a real tangential covector $\xi\ne0$ and take
+$\chi_1,\chi_2$ smooth with compact support in the boundary chart
+in $\Gamma$. Write $\rho_j=|\xi|_{h_j(x',0)}$. For any positive
+integer $N$ and frequency $\lambda\to\infty$, put $\tilde t=\lambda t$ and let
+$\zeta$ be a collar cutoff equal to one near zero. We can choose
+\[
+ \begin{aligned}
+ w&=e^{i\lambda x'\cdot\xi}\zeta(t)
+       \sum_{r=0}^N\lambda^{-r}w_r(x',\tilde t),&
+ w_0&=\chi_1 e^{-\rho_1\tilde t},\\
+ z&=e^{-i\lambda x'\cdot\xi}\zeta(t)
+       \sum_{r=0}^N\lambda^{-r}z_r(x',\tilde t),&
+ z_0&=\chi_2 e^{-\rho_2\tilde t},
+ \end{aligned}
+\]
+such that $\|P_1 w\|_2+\|P_2^\top z\|_2=O(\lambda^{1/2-N})$.
+Indeed, conjugate $P_1$ by the first exponential, divide by
+$\lambda^2$ and expand at $t=\tilde t/\lambda$ in powers of
+$\lambda^{-1}$. The leading operator is
+$-\p_{\tilde t}^2+\rho_1^2$. Each successive equation has the form
+\[
+ (-\p_{\tilde t}^2+\rho_1^2)w_r=e^{-\rho_1\tilde t}p_r(x',\tilde t),
+ \qquad w_r|_{\tilde t=0}=0,\quad r\geq1,
+\]
+where $p_r$ is polynomial in $\tilde t$ with smooth coefficients
+supported in $\supp\chi_1$. Solve by taking $w_r=e^{-\rho_1\tilde t}\widetilde p_r$,
+where $-\widetilde p_r''+2\rho_1\widetilde p_r'=p_r$ and $\widetilde p_r(0)=0$. The same construction
+applies to $z$. Taylor's formula bounds the residual by
+$C_N\lambda^{1-N}(1+\tilde t)^{C_N}e^{-c\tilde t}$, giving the stated estimate.
+
+By integration by parts the compatibility conditions on the traces
+are $O(\lambda^{-N})$ for every $N$. For each operator subtract
+the corresponding combination of fixed functions in $C_c^\infty(\Gamma)$
+dual to a basis of the conditions. All traces are thus supported
+in a fixed compact subset of $\Gamma$. Lift the corrections and
+apply bounded Dirichlet right inverses to the residuals, now in
+the respective ranges. This gives solutions as in \eqref{pair_boundary} with
+\[
+                \|u-w\|_{H^2}+\|v-z\|_{H^2}=O(\lambda^{1/2-N}).
+\]
+
+\smallskip\noindent\textit{Recovery of the jets.}
+The coefficient of $\lambda$ in \eqref{pair_boundary} gives
+\[
+       \int \chi_1\chi_2\big(J_1\rho_1-J_2\rho_2\big)|_{t=0}\dd x'=0 .
+\]
+Squaring the resulting pointwise identity recovers
+$(\det h)h^{-1}$ and therefore $h=h_1|_{t=0}=h_2|_{t=0}$, since
+$n-1>1$. Put $\rho=|\xi|_h$ and $v_\xi=h^{-1}\xi/\rho$.
+For any fixed $m\geq1$, taking $N\geq m+3$ and integrating
+by parts in the common collar gives
+\begin{equation}\label{collaridentity}
+             \mathcal B_1(w,z)-\mathcal B_2(w,z)=o(\lambda^{1-m}).
+\end{equation}
+Indeed, the interior terms are $O(\lambda^{-N})$ since the
+$L^2$ norms of $w,z$ are $O(\lambda^{-1/2})$. The boundary terms
+cancel by \eqref{pair_boundary} up to $O(\lambda^{3/2-N})$ by
+the trace estimate, since the uncorrected normal derivatives
+are $O(\lambda)$ in $L^2$ on the fixed supports.
+
+For any pair of corresponding coefficients write $\delta F=F_1-F_2$
+and let $|_0$ denote restriction to $t=0$.
+Assume that the preceding jets agree, and set
+\[
+ H_m=\delta\p_t^m h|_0,\qquad
+ D_A=\delta\p_t^{m-1} A_\parallel|_0,\qquad
+ Q_m=\delta\p_t^{m-2}q|_0,
+\]
+where all terms involving $Q_m$ are omitted for $m=1$. In the
+following formula $g$ and $J$ at $t=0$ are the common boundary
+values. The first term in the difference of the principal matrices is
+\[
+ \delta(Jg^{-1})=
+ \frac{t^m}{m!}J(x',0)
+ \left(\tfrac12(\tr_h H_m)g^{-1}-H_m^\sharp\right)\Big|_{t=0}
+ +O(t^{m+1}),
+\]
+where $H_m^\sharp$ has both tangential indices raised and has zero
+normal components. In \eqref{collaridentity} the leading covectors
+of $dw,dz$ are $\lambda(i\xi,-\rho)$ and
+$\lambda(-i\xi,-\rho)$ times the corresponding leading solutions.
+Hence, after removing the common factor
+$J(x',0)\chi_1\chi_2 e^{-2\lambda\rho t}$, the terms contributing at
+order $\lambda^{1-m}$ after integration are
+\[
+ \lambda^2\rho^2(\tr_h H_m-H_m(v_\xi,v_\xi))\frac{t^m}{m!}
+ +2\lambda\rho D_A(v_\xi)\frac{t^{m-1}}{(m-1)!}
+ +Q_m\frac{t^{m-2}}{(m-2)!}.
+\]
+The other terms integrate to $O(\lambda^{-m})$ by the exponential
+decay in $\tilde t$. In particular the difference of the terms quadratic
+in $A$ is $O(t^{m-1})$. Using
+$\int_0^\infty e^{-2\lambda\rho t}t^r\dd t/r!=(2\lambda\rho)^{-r-1}$
+and varying $\chi_1,\chi_2$ gives
+\[
+  \tfrac14(\tr_h H_m-H_m(v_\xi,v_\xi))+D_A(v_\xi)+Q_m=0.
+\]
+The odd part gives $D_A=0$. Since $\Re q_j$ are flat, the real
+even part gives $H_m=(\tr_h H_m)h$, hence $H_m=0$ by taking the trace.
+For $m\geq2$ the remaining equation gives $Q_m=0$. This completes
+the induction.
+
+\subsection{Extension across the measurement set}\label{sec_cap}
+As in \cite[Proposition~2.2]{OAI}, in a common patch move the boundary to $t=-\epsilon b_0(x')$ with $0\leq b_0\in
+C_c^\infty(\Gamma)$ positive exactly on a coordinate ball $\Gamma_*\Subset\Gamma$.
+Use a common smooth extension to the cap $E=\{-\epsilon b_0<t<0\}$. Write $N_j$ for
+the enlarged manifolds.
+
+We may achieve invertibility of both enlarged Dirichlet operators by adding a common
+potential supported in $E$. For one operator let $e_i,h_i$ be bases of its
+forward and transpose Dirichlet kernels. Choose points $p_l\in E$
+so that both $D=(e_i(p_l))_{i,l}$ and $D'=(h_j(p_l))_{j,l}$ are
+invertible. Indeed the tuples suitable for each matrix form an
+open dense set. In any product of open balls choose the columns
+successively outside the span of the preceding ones by unique
+continuation. As real functions $\omega\in C_c^\infty(E)$ approximate
+$\sum_l\delta_{p_l}$ in the sense of measures, the matrix
+$(\int \omega e_i h_j\dd V_g)_{i,j}$ tends to $D(D')^\Lt$.
+It is therefore invertible for a suitable $\omega$. Interpolating
+between the choices for the two operators, we avoid the finitely
+many roots of the two determinant polynomials. Empty kernels impose
+no condition.
+
+Adding $\eta\omega$ works for all sufficiently small real nonzero $\eta$. Otherwise
+a sequence of normalized null solutions converges along a subsequence in $L^2$ to a
+nonzero null solution at $\eta=0$, by the Dirichlet estimate. Testing against $h_j$
+and dividing by $\eta$ contradicts invertibility of the matrix. The argument also
+applies with bounded complex electric potentials and smooth drifts, which will be
+used in Section~\ref{sec_electric}.
+
+Let $R_j$ be the enlarged inverses, with kernels $G_j$ relative to metric volume.
+Given $f\in C_c^\infty(E)$, match the trace and normal density of $R_1f$ on the
+original manifold by a solution on $M_2$. Its trace is supported in $\supp b_0$.
+Glue it to $R_1f$ on $E$. To see the result is in $H^1_0(N_2)$, subtract $R_1 f$
+times a collar cutoff equal to one on the cap, extending in the common coordinates.
+The remaining difference has zero trace on the old boundary and extends by zero.
+Interior tests meet the seam only in $\Gamma_*$, where the covariant conormal
+derivatives agree. Uniqueness gives $R_1 f=R_2 f$ in $E$, hence
+\begin{equation}\label{cap}
+       G_1=G_2\quad\text{on } E^2\setminus\diag .
+\end{equation}
+
+\subsection{Point evaluations}
+
+Fix a nonempty open $E_0\Subset E$. For $f\in C_c^\infty(E_0;\C)$
+write $u_j^f=R_j f$. Choose $s_j$ smooth, positive in $N_j^\circ$
+and equal to inward distance near $\p N_j$. Then
+$I_j(x)f=(u_j^f/s_j)(x)$ extends smoothly to the boundary with
+value the inward normal derivative.
+
+By Lemma~\ref{lem_evaluation} in Appendix~\ref{app_jets},
+$I_j$ is nowhere zero and its values at distinct points are not
+proportional. We can prescribe first jets at interior points
+and tangential first jets of these divided solutions on the
+boundary. The same holds for $v_j^h=R_j^\top h$ with
+$h\in C_c^\infty(E_0;\C)$. The identity \eqref{cap} also gives
+equality of the transpose kernels on the cap.
+
+\subsection{The maximal identification}
+We follow the continuation of the identification from the
+common exterior in \cite[Section~7]{OAI}. The two scalar factors
+in \eqref{densitygauge} will be recovered separately.
+Consider connected open sets $W\subset N_1^\circ$ containing $E$ with a smooth
+embedding $\Phi:W\to N_2^\circ$ and smooth nowhere zero functions $a,b$, $ab>0$,
+satisfying the pulled back density identity \eqref{densitygauge}, normalized by
+$\Phi=\Id$, $a=b=1$ on $E$. On such a set
+\begin{equation}\label{match}
+ u_1^f=a\,u_2^f\circ\Phi,\qquad v_1^h=b\,v_2^h\circ\Phi .
+\end{equation}
+Indeed the sources lie in $E$ and $\Phi^{-1}(E)=E$. The equations and their
+transposes agree under the indicated changes, so use unique continuation from $E$.
+By Lemma~\ref{lem_evaluation} these identities determine $\Phi,a,b$ pointwise, and
+the first identity forces injectivity even on a union. Thus there is a largest such
+$W$. The Green functions satisfy
+\[
+ G_1(x,y)=a(x)b(y)G_2(\Phi x,\Phi y)\quad\text{on }W^2\setminus\diag .
+\]
+This follows first for $y\in E_0$ by the forward identity, then by unique
+continuation in the transpose variable on the connected set
+$W\setminus\{x\}$.
+
+At a limiting pair $(p,q)$ of the graph, the two factors $a(s_2\circ\Phi)/s_1$ and
+$b(s_2\circ\Phi)/s_1$ have finite nonzero limits. For the first, test on a source
+for which $I_2(q)f\ne0$, and use nonvanishing of $I_1(p)$ to exclude zero. The
+second follows in the same way. Proportionality of the evaluations implies that both
+projections of the closed graph are injective. Since the closed graph
+is compact, each projection is a homeomorphism onto its image.
+In particular, given any neighborhood of $q$, all points of $W$
+sufficiently close to $p$ are mapped into this neighborhood.
+
+Choose reference sources $f_0,h_0$ so that, writing
+$u_j^0=u_j^{f_0}$ and $v_j^0=v_j^{h_0}$, the divided solutions
+$u_j^0/s_j$ and $v_j^0/s_j$ are nonzero at the limiting pair.
+For any forward source let $r_j^f=\Re(u_j^f/u_j^0)$, using the
+divided solutions at the boundary.
+Along the graph, with $c=(ab)^{1/2}$,
+\begin{equation}\label{ratio_norm}
+ r_1^f=r_2^f\circ\Phi,\qquad
+ |dr_1^f|_{g_1}=c^{2/(n-2)}|dr_2^f|_{g_2}\circ\Phi .
+\end{equation}
+Choose $f$ so both differentials are nonzero at the limiting pair, avoiding two
+proper real subspaces. For this choice of $f$ the functions
+\begin{equation}\label{normalratio}
+ S_j=|u_j^0 v_j^0|^{1/2}|dr_j^f|_{g_j}^{-(n-2)/2}
+\end{equation}
+agree on the closed graph near that pair. Indeed the numerator
+in \eqref{normalratio} acquires the factor $|ab|^{1/2}=c$,
+whereas the power of $|dr_j^f|$ acquires $c^{-1}$. They are smooth, positive inside and
+vanish simply on the boundary since
+$|u_j^0v_j^0|^{1/2}=s_j|(u_j^0/s_j)(v_j^0/s_j)|^{1/2}$. Thus interior points can
+correspond only to interior points.
+
+\subsection{Continuation at a point of contact}
+If $W\ne N_1^\circ$, take an interior ball in $W$ touching its relative boundary at
+$p$. By compactness and the graph property there is a unique limit $q\in N_2^\circ$.
+Neither point lies in $E$. The two factors in \eqref{match} have nonzero limits and
+$c$ has a positive limit. Choose new sources $f_i,h_i$,
+$i=0,\ldots,n$, and write $u_j^i=u_j^{f_i}$, $v_j^i=v_j^{h_i}$.
+At $p$ prescribe the first jets (value and differential) of
+$u_1^0,v_1^0$ to be $(1,0)$ and those of $u_1^i,v_1^i$ to be
+$(0,e^i)$ for $1\leq i\leq n$, with $(e^i)$ a real orthonormal coframe. Use
+the same sources on the second manifold. The functions
+\[
+ x^i=\Re(u_j^i/u_j^0)
+\]
+vanish at the two points and give coordinates at both by
+\eqref{ratio_norm} applied to all real linear combinations.
+By the closed graph property and \eqref{ratio_norm} we may take
+a common coordinate ball $U$ about zero, away from $\overline{E_0}$
+on both manifolds, with $\Phi$ the identity on $W\cap U$. The part
+$W_p$ of $U$ inside the touching ball is the exterior side in
+Theorem~\ref{thm_local}.
+
+Put $k_j=u_j^0$, $l_j=v_j^0$ and normalize by setting
+\[
+ \widehat{\A}_j=l_j\A_j(k_j\,\cdot),\qquad
+ \widehat G_j(x,y)=\frac{G_j(x,y)}{k_j(x)l_j(y)},\qquad
+ U_j^i=\frac{u_j^i}{k_j},\quad V_j^i=\frac{v_j^i}{l_j}.
+\]
+Since $\widehat{\A}_j1=\widehat{\A}_j^\Lt1=0$, the zeroth order
+term vanishes and the drift is divergence-free. Thus we have \eqref{balanced} with
+\[
+       \omega_j=\frac{k_jl_j}{|k_jl_j|},\qquad
+       \widehat g_j=|k_jl_j|^{2/(n-2)}g_j
+\]
+since $k_jl_jD(g_j)=\omega_jD(\widehat g_j)$.
+The normalized operators and both families of solutions agree on
+$W_p$ by \eqref{densitygauge} and \eqref{match}. Their first jets
+at zero agree by smoothness. Thus \eqref{frames} holds. Both
+phases equal one there since $k_1(p)l_1(p)=1$ and
+$k_2(q)l_2(q)=1/\lim(ab)>0$.
+The normalized kernels agree on $W_p^2\setminus\diag$ and satisfy
+$\widehat{\A}_{j,x}\widehat G_j
+=\widehat{\A}_{j,y}^{\Lt}\widehat G_j=\Del$.
+For example, in the first equation the two remaining factors
+on the diagonal are $l_j(x)/l_j(y)$.
+
+Take $G=\widehat G_1$ and define $H$ on the cross off the diagonal by
+\[
+ H=\widehat G_1-\widehat G_2\quad\text{for }x\in W_p,\qquad
+ H=0\quad\text{for }y\in W_p .
+\]
+Since $B=\widehat{\A}_2-\widehat{\A}_1$ vanishes on $W_p$,
+\eqref{H_eq} holds on both parts of the cross. The bound on $H$
+follows from \eqref{Greenbounds}. Theorem~\ref{thm_local}(i)
+gives equality of the normalized operators after shrinking $U$.
+Hence $a=k_1/k_2$ and $b=l_1/l_2$ extend the density identity,
+with $ab>0$ by comparison of principal terms. By \eqref{match}
+they agree with the original factors on all of $W\cap U$.
+The normalized forward and transpose solutions for every source
+agree on $U$ by continuation from $W_p$. Thus \eqref{match} holds
+on the enlarged set and guarantees injectivity, contradicting maximality.
+
+It follows that $W=N_1^\circ$. Its image is open and relatively closed in
+$N_2^\circ$ by compactness and the boundary type of graph limits. Thus the interiors
+are diffeomorphic, and the closed graph gives a homeomorphism of the compact
+manifolds. At each boundary pair use $n-1$ ratios on the target with independent
+tangential differentials, together with \eqref{normalratio}. These are smooth
+coordinates up to the boundary and have smooth pullbacks. Reverse the roles to
+obtain smoothness of the inverse. Multiplying the divided evaluation ratios by
+$s_1/(s_2\circ\Phi)$ now extends $a,b$ smoothly and without zeros.
+
+\begin{remark}\label{rem_real}
+If $A_1=A_2=0$, take $l_j=k_j$ and $V_j=U_j$ by symmetry.
+Then $Y'=(dU_1)^{-1}dU_2 X$, so \eqref{fielddiff} follows directly
+from smooth convergence of the Jacobians to $I$. The cubic tests
+can be omitted.
+
+If in addition the potentials are real, use real solutions.
+Now $U_j=V_j=x$, $\omega_j=1$ and $S=T=0$. The coordinates are
+harmonic for $|k_j|^{4/(n-2)}g_j$. In this case
+$\E=B=-C^{ik}\p_{ik}$, and $\E(x^ix^k)=-2C^{ik}$.
+Already the first derivatives and values in \eqref{smalltests}
+contradict \eqref{contact}. No conformal Killing calculation is needed.
+\end{remark}
+
+\subsection{Removal of the cap}
+Since the extended map fixes the cap, it maps
+$M_1^\circ=N_1^\circ\setminus\overline E$ onto $M_2^\circ$.
+Taking closures identifies the original manifolds. If
+the initial collar gauges were $(c_j,\kappa_j)$, replace the recovered factors by
+\[
+     \frac{c_1c}{c_2\circ\Phi},\qquad
+     \frac{\kappa_1\kappa}{\kappa_2\circ\Phi},
+\]
+respectively. Continue to write $c,\kappa$ for these new factors and $a=c\kappa$.
+Then \eqref{gauge_eq} holds in the interior and the boundary conditions hold on
+$\Gamma_*$. For any matched original Cauchy pair the two solutions $u_1$ and
+$a\,u_2\circ\Phi$ solve the same equation with identical Cauchy data on $\Gamma_*$.
+By boundary unique continuation they agree throughout. Thus for
+every admissible trace $f$ on $\Gamma_1$,
+\[
+ f(x)=a(x)f_2(\Phi x),\qquad x\in\Gamma_1,
+\]
+where $f_2=f\circ\iota^{-1}$ on $\Gamma_2$ and $f_2=0$ elsewhere
+on $\p M_2$. Point evaluations at distinct points of $\Gamma_1$
+are independent on the admissible traces, since the annihilator
+of these traces consists of smooth densities. Taking $f(x)\ne0$
+gives $\Phi x\in\Gamma_2$. Independence then gives
+$\Phi x=\iota(x)$ and $a(x)=1$.
+Since the induced metrics agree by Section~\ref{sec_boundary},
+we have $c=1$ and hence $\kappa=1$ on $\Gamma$. Comparing the
+covariant normal derivatives leaves $f\p_{\nu_{g_1}}c=0$ on
+$\Gamma$. This proves the last condition, even for disconnected $\Gamma$, and
+completes the proof of Theorem~\ref{thm_main}.
+
+\subsection{Proof of Corollary~\ref{cor_pure}}\label{proof_cor_pure}
+In part~(i), since $q_1=q_2=q_*$ is constant, \eqref{gauge_eq} gives
+\[
+  -\Delta_{g_1}c=q_*\big(c^{(n+2)/(n-2)}-c\big).
+\]
+As $c>0$, the right hand side is a smooth multiple of $c-1$.
+Since $c-1$ has zero Cauchy data on $\Gamma$, boundary unique
+continuation gives $c=1$. Thus $\Phi^*g_2=g_1$.
+
+In part~(ii) let $(M,g)$ be the common manifold and write
+$\Phi^*g=e^{2\omega}g$, where $\omega=2\log c/(n-2)$.
+On $\Gamma$ we have $\Phi=\Id$ and $\omega=d\omega=0$.
+Hence $d\Phi=I$ there, since it is an isometry fixing tangent
+vectors and preserving the inward unit normal. We recall why
+these data determine $\Phi$ on $M$. Let
+$\mathsf P=(\operatorname{Ric}_g-\operatorname{Scal}_g
+\,g/(2(n-1)))/(n-2)$ be the Schouten tensor. The conformal
+transformation laws for the connection and the Schouten tensor give
+\[
+ \begin{aligned}
+ (\nabla d\Phi)(X,Y)&=d\Phi\big((X\omega)Y+(Y\omega)X
+                           -g(X,Y)\nabla\omega\big),\\
+ \Hess_g\omega&=\mathsf P-\Phi^*\mathsf P+
+       d\omega\otimes d\omega-\tfrac12|d\omega|_g^2g .
+ \end{aligned}
+\]
+In particular, the first equation gives $\nabla d\Phi=0$ on
+$\Gamma$, so $\Phi$ and $\Id$ have the same two-jet there.
+Along any smooth curve starting on $\Gamma$ these equations
+form a first order system for $\Phi,d\Phi,\omega,d\omega$.
+The pair $(\Id,0)$ satisfies the same equations with the same
+initial data. Thus $\Phi=\Id$ and $c=1$ on $M$ by uniqueness
+and connectedness, cf.\ \cite[Theorem~3.3]{LL}. We conclude
+by \eqref{gauge_eq}.
+
+\section{The linearized metric problem. Proof of Theorem~\ref{thm_tensor}}\label{sec_tensor}
+
+Write $P=-\Delta_g$ and $Xu=du(X)$. For smooth $u$ let
+$B_ku=-\Div_g(b(k)\,du)$ in the sense of distributions, where
+$b(k)\,du$ is the vector field with components $b(k)^{ij}\p_j u$.
+We use metric volume and take real functions by bilinearity.
+For $X\in H^1$ and smooth $u,v$, one of which is compactly
+supported in the interior, we have
+\begin{equation}\label{gauge_lin}
+ \int b(\mathcal L_X g)(du,dv)\dd V_g
+       =-\int\big((Xu)Pv+(Xv)Pu\big)\dd V_g .
+\end{equation}
+Indeed, expanding the Lie derivative gives
+\[
+ b(\mathcal L_Xg)(du,dv)=\Div_g\big(\langle du,dv\rangle_g X\big)
+   -\langle d(Xu),dv\rangle_g-\langle du,d(Xv)\rangle_g .
+\]
+For $u,v$ as in Theorem~\ref{thm_tensor} and $X$ tangent to
+$\p M$ with $X|_\Gamma=0$, the divergence integrates to zero and
+$Xu,Xv$ have zero trace. This proves sufficiency.
+
+\subsection{A bilinear form on sources}
+Suppose \eqref{density_eq} holds. Attach the cap $E$ of
+Section~\ref{sec_cap}, extend $g$ smoothly and $k$ by zero,
+and denote the enlarged manifold by $N$. Let $G=P_D^{-1}$ be
+the Dirichlet inverse on $N$. Set
+$B=B_k$ and, for smooth sources $\alpha$, let
+\[
+             u_\alpha=G\alpha,\qquad w_\alpha=GBu_\alpha\in H^1_0(N).
+\]
+Here $G$ acts on $H^{-1}(N)$ by the weak Dirichlet solution operator.
+
+Let $U\subset N^\circ$ be open and $X\in H^1_{\rm loc}(U;TN)$.
+For $\eta,\phi\in C_c^\infty(U)$ put
+\[
+ \langle K_X,\eta\otimes\phi\rangle
+  =\int_N b(k)(dG\eta,dG\phi)\dd V_g
+     +\int_U\big(\eta X(G\phi)+\phi X(G\eta)\big)\dd V_g .
+\]
+This defines a symmetric distribution on $U^2$ by the Schwartz
+kernel theorem. Since $GP\eta=\eta$, \eqref{gauge_lin} gives
+\begin{equation}\label{B_pair}
+ \langle K_X,P\eta\otimes\phi\rangle
+      =\int_U b(k-\mathcal L_Xg)(d\eta,dG\phi)\dd V_g .
+\end{equation}
+Suppose $U$ is connected, $E\subset U$, $X|_E=0$ and
+$k=\mathcal L_Xg$ in $U$. By \eqref{B_pair} and symmetry $K_X$
+is harmonic in both variables on $U^2$, including the diagonal.
+It vanishes on $E^2$ by \eqref{density_eq}, since for sources in
+$E$ the restrictions of $G\eta,G\phi$ to $M$ are admissible.
+Thus $K_X=0$ on $U^2$ by unique continuation. Taking
+$\phi=\alpha\in C_c^\infty(E_0)$ with $E_0\Subset E$ nonempty and open,
+the first integral defining $K_X$ equals $\int_U\eta w_\alpha\dd V_g$.
+Varying $\eta$ gives
+\begin{equation}\label{field}
+               Xu_\alpha=-w_\alpha\quad\text{in }U .
+\end{equation}
+
+\subsection{Continuation in harmonic coordinates}
+By Lemma~\ref{lem_evaluation}, \eqref{field} determines $X$
+locally. Thus all such fields agree on overlaps and we may take
+the largest such $U$, denoted by $O$. It contains $E$, where $X=0$.
+Suppose $O\ne N^\circ$. Near a point of its relative boundary
+choose real sources $\alpha_i\in C_c^\infty(E_0)$ giving harmonic
+coordinates $x^i=u_{\alpha_i}$ in a ball disjoint from $\overline{E_0}$.
+This follows by taking real parts in Lemma~\ref{lem_evaluation}.
+Extend $X$ to this ball by
+$Xx^i=-w_{\alpha_i}$.
+This $H^1$ field agrees with $X$ on the overlap. Put
+$k'=k-\mathcal L_Xg$ and $B'=B_{k'}$. Since $Px^i=0$,
+\[
+          B'x^i=Bx^i+P(Xx^i)=0
+\]
+by \eqref{gauge_lin}. Thus $C=Jb(k')$ has divergence-free
+columns. On separated products \eqref{B_pair} and symmetry give
+$P_xK_X=B'_xG$ and $P_yK_X=B'_yG$, with
+$B'=-J^{-1}C^{ij}\p_{ij}$. Here $K_X$ denotes the scalar kernel
+relative to metric volumes. In particular $K_X$ is locally $L^2$ on separated
+products since the elliptic sum has locally $L^2$ right hand side there.
+Multiplication by $J$ in the respective
+variable gives the normalization in \eqref{H_eq}.
+Choose a ball in $O$ with closure in the chart touching the
+relative boundary of $O$. Near a point of contact let $W$
+be the side inside the ball. On the cross put
+\[
+ H(x,y)=K_X(x,y)\ \text{if }x\in W,\qquad
+ H(x,y)=0\ \text{if }y\in W.
+\]
+These prescriptions agree on $W^2$ since $K_X$ restricts
+to the previous kernel on $O^2$. Since $C=0$ on $W$,
+\eqref{H_eq} holds on both parts of the cross. Theorem~\ref{thm_local}(ii)
+gives $C=0$. Taking the trace of $b(k')=0$ gives
+$(n-2)\tr_g k'/2=0$, hence $k'=0$. Thus $k=\mathcal L_Xg$ in a neighborhood of the
+point of contact, contradicting maximality. Thus $O=N^\circ$.
+
+\subsection{The trace of the vector field}
+Let us first show that $X\in H^1(N)$ and that $X$ is tangent to
+$\p N$. Choose a nonzero nonnegative $\alpha\in C_c^\infty(E_0)$.
+By the maximum principle and the boundary point lemma, $t=u_\alpha$
+is a boundary defining function. Extend local coordinates $z$ on
+$\p N$ by the flow of $\nabla_g t/|dt|_g^2$. Then $g_{ta}=0$ for
+each tangential index $a$. By \eqref{field}, $X^t=Xt=-w_\alpha\in H^1_0(N)$. Thus
+the mixed components of $k=\mathcal L_Xg$ give
+\[
+       g_{ab}\p_t X^b=k_{ta}-g_{tt}\p_a X^t\in L^2 .
+\]
+Integration from an interior slice gives $X\in L^2$ in the collar.
+For the covariant components we now have
+$\p_a X_b+\p_b X_a=k_{ab}+2\Gamma^i_{ab}X_i\in L^2$, where
+$\Gamma^i_{ab}$ are the Christoffel symbols of $g$.
+Multiplying the tangential covector by a cutoff in $z$, denote its
+components by $Z_a$. On almost every slice, integration by parts gives
+\[
+ \sum_{a,b}\|\p_a Z_b+\p_b Z_a\|_{L^2_z}^2
+   =2\|\p_z Z\|_{L^2_z}^2+2\|\Div_z Z\|_{L^2_z}^2 .
+\]
+Here the norms and the divergence are Euclidean in the $z$
+coordinates. Integrating in $t$ proves the asserted regularity. Tangency follows
+from the zero trace of $X^t$.
+
+On $\p M$ the trace of $X$ vanishes on $\Gamma_*$ since $X=0$ in
+$E$, and is tangential elsewhere a.e. Take harmonic $u,v$ in $M$
+with traces $f\in C_c^\infty(\Gamma)$ and $h\in C_c^\infty(\Gamma_*)$.
+Let $w\in H^1(M)$ be the harmonic extension of
+$Xf=df(X|_{\p M})\in H^{1/2}(\p M)$. Since $w-Xu$ and $Xv$
+have zero trace, the divergence identity used in \eqref{gauge_lin}
+gives for the weak Neumann density $\mathcal N_{g,0} w\in H^{-1/2}(\p M)$
+\[
+ \begin{aligned}
+ \langle\mathcal N_{g,0}w,h\rangle
+ &=\int_M\langle dw,dv\rangle_g\dd V_g
+  =\int_M\langle d(Xu),dv\rangle_g\dd V_g\\
+ &=-\int_M b(k)(du,dv)\dd V_g=0 .
+ \end{aligned}
+\]
+Thus $w$ has zero Cauchy data on $\Gamma_*$. Extending by zero
+across this patch and applying unique continuation gives $Xf=0$.
+Taking $f$ equal locally to each boundary coordinate
+completes the proof of Theorem~\ref{thm_tensor}.
+
+\subsection{Proof of Corollary~\ref{cor_scalar}}\label{proof_cor_scalar}
+Let $F\in L^2(M)$ be real and orthogonal to the scalar products
+of gradients in Corollary~\ref{cor_scalar}. Take
+$k=2Fg/(n-2)$, so that $b(k)=Fg^{-1}$. By Theorem~\ref{thm_tensor},
+$\mathcal L_Xg=2Fg/(n-2)$. Extend $g$ smoothly and $X,F$ by zero
+across a subpatch of $\Gamma$. Since $X|_\Gamma=0$, the equation
+continues to hold weakly. Taking its trace-free part gives
+$\mathcal K_g X:=\mathcal L_Xg-\frac{2}{n}(\Div_g X)g=0$.
+The symbol of the trace-free part of the symmetric
+gradient is injective for each nonzero real covector, as one
+sees by taking this covector equal to the first coordinate
+covector in an orthonormal basis. Applying the formal adjoint
+gives an elliptic system, so $X$ is smooth in the enlarged
+interior. Lemma~\ref{lem_cubic} now gives
+$|\p^3 X|\leq C|j^2 X|$ locally. Along any smooth path
+the derivative of the two-jet is bounded by a constant times
+its norm in each chart. Starting in the region where $X=0$
+and integrating along paths gives $X=0$ and hence $F=0$.
+For uniqueness of smooth trace-free conformal Killing tensors
+from a finite jet in dimension $n\geq3$ or from their values on
+a hypersurface in dimension $n\geq2$, see
+\cite[Theorems~1.1 and~1.3]{DS}.
+
+\section{Density of products of solutions. Proof of Theorem~\ref{thm_electric}}\label{sec_electric}
+Let $n\geq2$ and assume \eqref{prodreal}. Put $P_j=P_{g,A_j,q_j}$,
+so the equations in Theorem~\ref{thm_electric} are
+$P_1^\top u=P_2v=0$. Attach the cap $E$ of Section~\ref{sec_cap}
+to obtain $N$. Extend $g,A_j$ smoothly, $q_j$ as bounded functions
+and $f$ by zero. Perturb $q_j$ in $E$ to make both enlarged
+Dirichlet problems invertible. We write $G_j$ for their inverses
+and for the corresponding kernels relative to $dV_g$.
+
+\subsection{Using the boundary traces}
+We claim that
+\begin{equation}\label{cap_pair}
+ \int_N f(G_1^\top\alpha)(G_2\zeta)\dd V_g=0,
+                   \qquad \alpha,\zeta\in C_c^\infty(E).
+\end{equation}
+The traces of the restricted solutions lie in $H^{3/2}(\p M)$ and
+are supported in $\supp b_0\Subset\Gamma$, but need not be smooth.
+By local regularization they belong to the closure $\mathcal X$
+of $C_c^\infty(\Gamma)$ in $H^{3/2}(\p M)$. For $L=P_1^\top$ or
+$P_2$, let $J_0$ be a bounded right inverse of the trace into $H^2$
+and $\Pi$ the quotient onto the cokernel of $L_D$. The admissible
+traces in $\mathcal X$ form $\ker(\Pi L J_0)$. By density, the
+finite dimensional image of $\mathcal X$ has a basis of images
+of traces in $C_c^\infty(\Gamma)$. Correcting smooth approximants
+by these traces gives admissible approximants, since the correction
+coefficients tend to zero.
+
+For admissible differences $h$, the extension $J_0 h-R L J_0 h$, where $R$ is a
+bounded right inverse on the range of $L_D$, solves the equation with trace $h$ and
+has $H^2$ norm bounded by $C\|h\|_{H^{3/2}}$. Thus one can approximate the specified
+solutions in $H^2$, keeping any null component. Each approximating
+solution with smooth trace and each solution on $N$ with smooth
+source belongs to $L^\infty$ by $W^{2,p}$ regularity and Sobolev
+iteration. Pass to the limit one factor at a time. Since the product
+of $f$ and the fixed factor belongs to $L^2$, no uniform $L^\infty$
+bound is needed. This gives \eqref{cap_pair}.
+
+\subsection{Continuation from the exterior}
+Let $O$ be the component of $N^\circ\setminus\supp f$ containing
+$E$. We need the kernel of $G_1 f G_2$ only for $x\in O$.
+There the pole of $G_1(x,\cdot)$ stays off the essential support
+$\supp f$ of $f$, and we can set
+\[
+             K_0(x,\cdot)=G_2^\top\big(f(\cdot)G_1(x,\cdot)\big).
+\]
+Here are the details for arbitrary dimension. Take concentric balls
+$B\Subset B'\Subset B''\Subset O$. For $\alpha\in L^2$ supported in
+$B'$ the homogeneous estimates up to the boundary give
+$\|G_1^\top\alpha\|_{C^0(N\setminus B'')}\leq C\|\alpha\|_2$.
+By duality $G_1(\cdot,y)$ is bounded in $L^2(B')$ uniformly for
+$y\notin B''$. It solves the first equation there, as is seen
+by taking $\alpha=P_1^\top\varphi$, $\varphi\in C_c^\infty(B')$.
+Interior regularity gives the same bound in $H^2(B)$. Thus
+$f(y)G_1(x,y)\in H^2(B;L^2(N))$. Applying $G_2^\top$ in $y$
+commutes with differentiation in $x$, so $K_0\in H^2(B;H^2(N))$ and
+\[
+      P_{1,x}K_0=0,\qquad P_{2,y}^\top K_0=f(y)G_1(x,y).
+\]
+Pairing $K_0$ with $\alpha(x)\zeta(y)$ for sources in $E$ gives
+the integral in \eqref{cap_pair} by Fubini. Thus $K_0=0$ on $E^2$,
+and hence on $O^2$ by unique continuation for the sum, including
+across the diagonal.
+
+If $O\ne N^\circ$, take a small interior ball in $O$ tangent at a point of $\supp
+f$. Such a ball is obtained by taking a center sufficiently close to an interior
+frontier point and increasing its radius to the distance to the frontier. In a chart
+at contact write $W$ for the side inside the ball. Set $H=K_0$ for $x\in W$ and
+$H=0$ for $y\in W$. These prescriptions agree on the overlap. Multiplying the
+respective equations by the metric densities gives \eqref{H_eq} with $B=J f$.
+Theorem~\ref{thm_local}(iii) gives $f=0$ near the contact, a contradiction. This
+proves Theorem~\ref{thm_electric}.
+
+\subsection{Proof of Corollary~\ref{cor_q}}\label{proof_cor_q}
+Let $P_j=P_{g,A,q_j}$ and let $v,u\in H^2(M)$ satisfy
+$P_1v=P_2^\top u=0$ with traces in $C_c^\infty(\Gamma)$.
+By the inclusion of the Cauchy data sets there is a solution
+$w$ of $P_2w=0$ with the same local Cauchy data as $v$. Thus
+\[
+ P_2(v-w)=(q_2-q_1)v,\qquad
+ (v-w)|_{\p M}=0,\qquad \mathcal N_{g,A}(v-w)|_\Gamma=0.
+\]
+Since $u|_{\p M}$ is supported in $\Gamma$, Green's formula gives
+$\int_M(q_2-q_1)uv\dd V_g=0$. Theorem~\ref{thm_electric} with
+the indices interchanged gives $q_1=q_2$.
+
+\appendix
+\section{Continuation of solutions on a product manifold}\label{app_cross}
+
+We give the continuation arguments of \cite[Lemma~3.2,
+Proposition~3.3, Lemma~3.4 and Proposition~3.5]{OAI} for $n\geq2$,
+allowing smooth complex first order terms and bounded complex
+potentials. See also \cite[Section~3]{OAIunit}. In the proof of
+the extension from a cross we use a minimization argument in
+place of the expansion in a common basis.
+
+\subsection{A local Carleman estimate and unique continuation}
+Let $L=-\Delta_g+Z+Q$ where $g$ is a smooth metric, $Z$ a smooth
+complex vector field acting by $Zu=du(Z)$ and $Q\in L^\infty$. We use the metric $g$ throughout this argument
+and write $\|\cdot\|$ and $(\,\cdot\,,\,\cdot\,)$ for the norm
+and inner product in $L^2(dV)$, $dV=dV_g$.
+A smooth real weight $\psi$ is strict at a point if $d\psi\ne0$ there and
+\begin{equation}\label{strict}
+ \Hess\psi(e,e)+\Hess\psi(v,v)>0,\quad
+ e=\nabla\psi/|d\psi|,\quad v\perp e,\quad |v|=1 .
+\end{equation}
+For $w\in C_c^\infty$ supported near such a point and $\tau$ large,
+\begin{equation}\label{carleman}
+ \tau^3\norm{e^{\tau\psi}w}^2+
+ \tau\norm{\nabla(e^{\tau\psi}w)}^2
+ \leq C\norm{e^{\tau\psi}Lw}^2 .
+\end{equation}
+For the principal part take $w$ real and set $v_0=e^{\tau\psi}w$. The symmetric and
+skew-symmetric parts of the conjugated negative Laplacian are
+$A=-\Delta-\tau^2|d\psi|^2$ and
+$B=\tau(2\nabla\psi\cdot\nabla+\Delta\psi)$. Integration by parts gives
+\begin{align*}
+ ([A,B]v_0,v_0)
+ &=4\tau\int\Hess\psi(\nabla v_0,\nabla v_0)\dd V\\
+ &\quad+\int(4\tau^3\Hess\psi(\nabla\psi,\nabla\psi)
+                     -\tau\Delta^2\psi)|v_0|^2\dd V .
+\end{align*}
+Add $4m\tau(Av_0,v_0)$, where the constant $m$ is chosen so that
+\[
+  -\min_{v\perp e,\ |v|=1}\Hess\psi(v,v)<m<\Hess\psi(e,e)
+\]
+near the point. The tangential form
+and the coefficient of $\tau^3$ are then positive. The remaining
+gradient terms are bounded, after absorbing half the tangential
+form, by $C\tau\norm{\nabla_e v_0}^2\leq
+C\tau^{-1}\norm{Bv_0}^2+C\tau\norm{v_0}^2$. The term added is
+bounded by $\norm{Av_0}^2/2+C\tau^2\norm{v_0}^2$. Expanding the square of
+$A+B$ proves the estimate for the Laplacian. Apply it to real and
+imaginary parts, absorbing the lower order terms and, on compact
+sets of strictness, the commutators with a partition of unity.
+By approximation \eqref{carleman} holds for compactly supported
+$H^2$ functions as well.
+
+Let us recall why this estimate gives the unique continuation
+used in the paper. In normal coordinates centered at $p$,
+$\psi=|x|^{-1}$ satisfies \eqref{strict} for $0<|x|<R$ when
+$R$ is small. Indeed the two Euclidean Hessian terms sum to
+$|x|^{-3}$, and the errors are $O(|x|^{-1})$. If $Lw=0$ and
+$w$ vanishes near $p$, apply \eqref{carleman} to $w$ times a
+cutoff equal to one on $|x|\leq R/2$ and zero on $|x|\geq3R/4$.
+The support is contained in a compact subannulus. Letting
+$\tau\to\infty$ gives $w=0$ on every smaller ball of radius
+less than $R/2$. The available $R$ is locally uniform in $p$,
+so the conclusion propagates on a connected open set. This
+also applies to $L_{1,x}+L_{2,y}$ in the product metric.
+Interior $L^2$ distributional solutions belong to $H^2_{\rm loc}$
+by elliptic regularity. For zero Dirichlet and normal data on a
+boundary patch extend the solution by zero and the coefficients
+across the patch. Green's formula gives the equation across it.
+
+\subsection{Extension from a cross}
+We use the notation of Section~\ref{sec_cross}. The proof by
+regularized least squares treats the two interpolation exponents
+symmetrically although we minimize in only one variable.
+
+\begin{lemma}\label{lem_cross}
+Let $\Omega_j$ be bounded connected coordinate domains and let
+$S_j,O_j\Subset \Omega_j$ be nonempty open sets. Assume that for $L_jw=0$
+in $\Omega_j$ there holds
+\begin{equation}\label{interpolation}
+ \norm{w}_{L^2(O_j)}\leq C\norm{w}_{L^2(S_j)}^{\sigma_j}
+                   \norm{w}_{L^2(\Omega_j)}^{1-\sigma_j},\qquad
+ 0<\sigma_j<1,\quad \sigma_1+\sigma_2>1 .
+\end{equation}
+A joint solution $F$ of $L^2$ norm at most $M$ on
+$(\Omega_1\times S_2)\cup(S_1\times \Omega_2)$ extends to $O_1\times O_2$.
+On smaller product boxes its $H_x^2H_y^2$ norm is at most $CM$, and for smooth
+coefficients its $C^k$ norm is at most $C_kM$.
+\end{lemma}
+
+\begin{proof}
+We approximate $F$ by joint solutions on the whole product.
+For $0<\epsilon\leq1$ and a.e.\ $y\in\Omega_2$ let $F_\epsilon(\cdot,y)$
+minimize
+\[
+  \|w-F(\cdot,y)\|_{L^2(S_1)}^2+\epsilon^2\|w\|_{L^2(\Omega_1)}^2
+\]
+over the closed subspace of solutions to $L_1w=0$ in $L^2(\Omega_1)$.
+Let $R$ be restriction from this subspace to $L^2(S_1)$ and
+$R^*$ its Hilbert space adjoint. The minimizer is
+$(R^*R+\epsilon^2 I)^{-1}R^*F(\cdot,y)$. Since this operator
+acts only in $x$, we have $L_{2,y}F_\epsilon=0$.
+
+Compare with $w=0$ for $y\in\Omega_2$ and with $w=F(\cdot,y)$
+for $y\in S_2$. With $D=F_\epsilon-F_{\epsilon/2}$ and
+$\|\cdot\|_U=\|\cdot\|_{L^2(U)}$ we obtain
+\[
+ \|D\|_{S_1\times S_2}\leq C\epsilon M,\quad
+ \|D\|_{\Omega_1\times S_2}+\|D\|_{S_1\times\Omega_2}\leq CM,\quad
+ \|D\|_{\Omega_1\times\Omega_2}\leq C\epsilon^{-1}M ,
+\]
+where $L^2$ is taken relative to product volume.
+Applying \eqref{interpolation} first
+in $x$ and then in $y$, using H\"older's inequality to integrate
+each estimate, we deduce that
+\[
+ \|D\|_{O_1\times O_2}\leq CM\epsilon^{\sigma_1+\sigma_2-1}.
+\]
+Since $\|F_1\|_{\Omega_1\times\Omega_2}\leq M$, summing over
+$\epsilon=2^{-k}$ gives a joint solution of norm at most $CM$.
+The same comparisons give $\|F_\epsilon-F\|_{S_1\times S_2}\leq
+\epsilon M$ and a bound $2M$ on each arm. Interpolating in one
+variable gives convergence to $F$ on each overlap. The remaining
+assertion follows by interior estimates first in one variable and then in the other.
+Differentiation in either variable preserves the equation in the other.
+\end{proof}
+
+\subsection{The mixed Hessian condition}
+\begin{proof}[Proof of Proposition~\ref{prop_germ}]
+Fix a point of $\{\rho=0\}$ and use $a_i,\mathcal Q$ from
+\eqref{mixedtest}. To apply \eqref{carleman} in each variable
+we seek functions $\psi_i$ vanishing at the respective points
+with $d\psi_i=d_i\rho$ there, satisfying \eqref{strict} and
+\begin{equation}\label{gap}
+ \psi_1(x)+\psi_2(y)
+ \leq \rho+K\rho^2/2-c(|x|^2+|y|^2)
+\end{equation}
+in centered coordinates. Write a tangent vector to $\{\rho=0\}$
+as $Z=(ta_1+u,-ta_2+v)$, where $u\perp a_1$ and $v\perp a_2$.
+Put $U=|u|^2/|a_1|^2$ and $V=|v|^2/|a_2|^2$. Then
+\[
+ \mathcal Q(Z,Z)=A t^2+2t\,l(u,v)+D(u,v),
+\]
+where $l$ is linear and $D$ is quadratic in $(u,v)$.
+By \eqref{mixedtest}, $D+A(U+V)/2>0$ for $U=V\ne0$.
+We claim that for some $\mu+\nu=A$ the form $D+\mu U+\nu V$
+is positive definite. Indeed, maximize over $\mu$ the minimum of
+this form on $U+V=1$. The minimum tends to $-\infty$ at both
+ends. At a maximum the eigenspace for the least eigenvalue
+relative to $U+V$ contains a unit vector with
+$U=V$. Otherwise $U-V$ is definite on this eigenspace and a small
+change of $\mu$ increases the minimum by compactness.
+This proves the claim.
+
+Prescribe the Hessian of $\psi_1$ on $t a_1+u$ to be
+\[
+        (\mu-\epsilon)t^2+2t\,l(u,0)-(\mu-2\epsilon)U
+\]
+and that of $\psi_2$ on $-t a_2+v$ by the same expression with
+$\nu,l(0,v),V$. Both satisfy \eqref{strict}. For small $\epsilon>0$
+the difference between $\mathcal Q$ and their sum is positive
+definite on the tangent space. Adding $K\,d\rho^{\otimes2}$ for
+large $K$ makes it positive definite at the point on the full space,
+giving \eqref{gap} by Taylor's formula.
+
+In coordinates $(s_i,z_i)$ with $s_i=\psi_i$ choose $R$ small
+so that $1+K\rho/2>0$. Fix $0<\ell\ll R^2$, put $b=\ell-\ell^3$ and set
+\[
+          \Omega_i=\{-\ell<s_i<b,\ |z_i|<R\}.
+\]
+The closed top and lateral faces of either cylinder times the
+other closed cylinder lie in $\{\rho>0\}$. Indeed, at the top
+$s_1+s_2\geq-\ell^3$ and the quadratic gain in \eqref{gap} is
+at least $c'\ell^2$. On the sides it is at least $c'R^2$.
+
+For $0<\delta<\ell^3/4$ small apply \eqref{carleman} with a product
+of cutoffs making the transition at distances between $\delta$
+and $2\delta$ from the respective faces. Take
+$S_i\Subset\Omega_i$ near the top and sides, containing the
+corresponding derivative supports and the slice $s_i=b-4\delta$,
+$|z_i|\leq R/2$. The two closed arms still lie in $\{\rho>0\}$.
+On $O_i=\{-\delta<s_i<b-3\delta,\ |z_i|<R/2\}$ this gives
+\[
+ e^{-\tau\delta}\|w\|_{O_i}\leq C_\delta
+ \big(e^{\tau b}\|w\|_{S_i}+e^{\tau(-\ell+2\delta)}\|w\|_{\Omega_i}\big)
+\]
+by interior estimates. Balancing the terms gives \eqref{interpolation}
+with $\sigma_i=(\ell-3\delta)/(b+\ell-2\delta)>1/2$ for small
+$\delta$. Bounded optimizing parameters only change the constant.
+Lemma~\ref{lem_cross} applies. Since $\p_{s_2}\rho=1$ at the point,
+every nearby point of $\{\rho>0\}$ in the product can be joined
+to the slice $s_2=b-4\delta$ by increasing $s_2$ within this set.
+The two solutions therefore agree by unique continuation.
+\end{proof}
+
+\begin{remark}\label{rem_band}
+Consider a compact band in continuous product coordinates $(z,s)$,
+with the solution given near the top and any lateral boundary. Assume that increasing $s$ at fixed $z$ preserves this prescribed
+region.
+Assume also that at each point of a level $s=s_0$ outside
+the prescribed region, a solution given on the side $s>s_0$
+admits a local extension across the level.
+We continue from the top downwards. At the infimum of the levels
+reached we have a solution strictly above that level, by uniqueness.
+Cover the remaining compact part of the level by finitely many
+extension neighborhoods and restrict the extensions to product
+boxes about the level. Each overlap component meets the known
+side by increasing $s$, also for overlaps with the prescribed
+region. The extensions therefore agree and we cross the level.
+
+For a compact family satisfying \eqref{mixedtest}, one obtains
+uniform widths and $L^2$ bounds. Indeed, fix the weights,
+cylinders and cutoffs at one point. The closed arms of the cross
+lie strictly on the known side, the weights are strict on the
+cutoff supports and the output contains a smaller neighborhood
+of the point. These properties persist under small smooth
+perturbations of the metrics and defining function. Thus we can
+keep the same exponents in \eqref{interpolation}, and the dyadic
+sum in Lemma~\ref{lem_cross} is bounded by a constant times
+$(1-2^{1-\sigma_1-\sigma_2})^{-1}$. A finite cover gives the
+assertion. Only uniform bounds on the lower order coefficients
+are needed in \eqref{carleman}.
+\end{remark}
+
+\subsection{Continuation with fixed separation}
+\begin{proof}[Proof of Lemma~\ref{lem_preparation}]
+Take boundary normal coordinates $x=(x',x_n)$, $y=(y',y_n)$
+for $g_1$ along the interface, with $x_n=\psi_0(x)$ and an
+orthonormal tangential frame at zero. Thus $g_j(0)=I$. Write
+$e_n=(0,\ldots,0,1)$ and use Euclidean norms in these coordinates.
+Denote by $d$ the separation and by $\mathsf{h}$ the normalized
+height of the lower endpoint, so that
+\[
+ d=|x-y|,\qquad \omega=(x-y)/d,\qquad
+ \mathsf{h}=\frac{\min\{x_n,y_n\}}{d}.
+\]
+On a small chart $d_{g_1}(x,y)\leq 2d$, so \eqref{cone} lies in
+$\{\mathsf{h}<2A\}$. We continue from $\mathsf{h}<0$ to $\mathsf{h}<A'=2A+1$,
+leaving room for interior estimates. We use $(y',d,\omega,\mathsf{h})$ as continuous
+coordinates off the diagonal. Changing $\mathsf{h}$ amounts to translating
+both points in the last coordinate.
+
+At a pair $(x_0,y_0)$ with $\mathsf{h}=c$ put $d_{\mathrm{ref}}=|x_0-y_0|$. Translate
+parallel to the interface and dilate by $d_{\mathrm{ref}}^{-1}$ so that $y'=0$,
+$d=1$. The normalized pairs for $0\leq c\leq A'$ form a compact
+set since $y_n=c+\max\{-\omega_n,0\}$. Shrinking the chart makes
+both rescaled metrics close to $I$ on bounded sets. In (i) multiply
+the kernels by $d_{\mathrm{ref}}^{n-2}$ as in \eqref{dilation}. The data
+on separated sets are then uniformly bounded, as are all fixed
+derivatives of the source, by interior estimates for $G$. In (ii)
+the chain rule applied to $B=-C^{ik}\p_{ik}$ introduces first
+order terms with $L^2$ coefficients but no derivatives of $C$. In (iii) we only
+continue on separated boxes, with no uniform bounds required as their size shrinks.
+We use the subtraction
+at the end of Section~\ref{sec_cross} throughout.
+
+Suppose $c>0$, with $y_n\leq x_n$ at the pair in question. Use
+\[
+                  \rho=c|x-y|-y_n.
+\]
+The side $\rho>0$ is contained in $\{\mathsf{h}<c\}$, also when the heights
+are equal. For the Euclidean metrics the Hessian on $(U,V)$ is
+$c|\Pi(U-V)|^2/d$, where $\Pi$ projects onto $\omega^\perp$.
+For the second pair in \eqref{mixedtest} we have
+\[
+ \Pi v_1=v_1,\qquad |v_1|=1/c,\qquad
+ |v_2|=1/|c\omega+e_n|\leq1/\sqrt{1+c^2}<1/c .
+\]
+This proves strictness. Interchange the roles when $x_n<y_n$.
+
+It remains to start at $c=0$. Let the lower point be $y$, so that
+$y=0$ and $|x|=1$ after normalization. Writing
+$\operatorname{Ann}(b,c)=\{b<|x|<c\}$, take in Lemma~\ref{lem_cross}
+\[
+ \Omega_1=\operatorname{Ann}(1/2,3/2),\quad O_1=\operatorname{Ann}(9/10,11/10),
+ \quad S_1=B(-e_n,1/10).
+\]
+For small $\eta>0$ take $\Omega_2,O_2,S_2$ to be concentric
+balls about $-e_n/8$ of radii $1/4,1/8+\eta,1/8-\eta$,
+respectively. The domains are separated
+and both $S_j$ lie in the exterior. Before using Lemma~\ref{lem_cross},
+subtract the particular solution from Section~\ref{sec_cross} on
+the whole product of the annulus and the ball. The Dirichlet
+problem in the second variable is coercive after scaling back to
+the original chart, also when the second domain is the annulus. For concentric balls of radii
+$a<b<c$ in increasing order, \eqref{interpolation} holds with
+\[
+ \sigma=\frac{b^{-1}-(c')^{-1}}{(a')^{-1}-(c')^{-1}},
+ \qquad 0<a'<a<b<c'<c .
+\]
+Indeed use the inverse Euclidean radius in \eqref{carleman},
+which is strict on the closed annulus for both rescaled metrics,
+and cut off in $(a',a)$ and $(c',c)$. Optimization gives the formula.
+A finite chain of overlapping balls in $\Omega_1$ and compactness
+of $\overline O_1$ give a fixed $\sigma_1>0$. In $\Omega_2$ take
+$a'=1/8-2\eta$, $c'=3/16$. Then $\sigma_2\to1$, so we fix $\eta>0$
+small with $\sigma_1+\sigma_2>1$. The extension agrees with the
+prescribed solution on $O_1\times S_2$. Unique continuation for
+the elliptic sum gives agreement on
+$O_1\times(O_2\cap\{y_n<0\})$ and
+$(O_1\cap\{x_n<0\})\times O_2$. The same proof applies with the
+geometric roles reversed.
+
+We use the gluing argument of Remark~\ref{rem_band} in $(y',d,\omega,\mathsf{h})$ with the
+direction reversed. Restrict the boxes to a common interval about
+$\mathsf{h}=c$. Their overlaps meet the known side by translating both
+points downwards. Even at equal heights the part of each box
+where $\mathsf{h}<c$ is connected and meets the side used for extension.
+At $c=0$ compactness in $\omega$ gives a common width $\delta>0$.
+For $\delta/2\leq c\leq A'$ take a finite cover of the normalized
+pairs, treating each choice of the lower endpoint on a closed set.
+Indeed the Euclidean lower bound at $d=1$,
+$c(c^{-1}-(1+c^2)^{-1/2})^2$, has a positive minimum on this
+interval. The inputs in the extension argument are compactly contained in
+$\{\rho>0\}\subset\{\mathsf{h}<c\}$. Thus for some $\eta>0$ all inputs
+have $\mathsf{h}<c-\eta$, and the output neighborhoods cover a strip of
+width $\eta$ about the level in the normalized coordinates.
+These choices persist for the rescaled metrics sufficiently close
+to $I$. In the original coordinates the inputs have separation
+comparable to $d$ and their distance to zero is at most
+$C_A(|y'|+d)$. Thus at each step of size $\eta/2$ we need only
+shrink the chart by a fixed factor. In (i) the normalized
+particular solution is uniformly bounded in $L^2$ by coercivity
+on the fixed separated domains. If the preceding bound for $H$
+is $K d^{2-n}$, Lemma~\ref{lem_cross} and interior estimates
+therefore give $C_A(1+K)d^{2-n}$ on the next strip. Only
+finitely many steps are needed for fixed $A$. After shrinking the
+chart, each pair in \eqref{cone} lies at the center of a product
+of balls of radius $c_A d$ in $\{\mathsf{h}<A'\}$ with separation
+comparable to $d$. Interior estimates give the derivative bounds.
+\end{proof}
+
+\subsection{Continuation near the diagonal}
+\begin{corollary}\label{cor_puncture}
+Let $U,W$ be as in Section~\ref{sec_cross}, $g_1=g_2$ and
+$n\geq2$. A joint solution of $L_{1,x}F=L_{2,y}F=0$ on
+$((W\times U)\cup(U\times W))\setminus\diag$ extends uniquely
+to $(V\times V)\setminus\diag$ for some neighborhood $V$ of zero.
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{lem_preparation} and Proposition~\ref{prop_spheres}
+without the particular solution. Prescribe the given joint
+solution on both arms of the cross throughout the continuation.
+No vanishing or size assumption is needed. Fix the dilation
+and choose a ball $V\Subset Y^\circ$ containing zero with $t<0$
+and diameter less than $R$. Let $s$ tend to zero. The continued
+solutions agree on the overlaps in \eqref{spheres} by unique continuation
+from larger separation along each ray, and $r_s\to0$ uniformly on
+$\overline V$. Uniqueness follows by connectedness.
+\end{proof}
+
+For unequal metrics the following consequence of
+Proposition~\ref{prop_germ} explains the difficulty in reaching
+the diagonal. We take smooth lower order coefficients.
+\begin{proposition}\label{prop_punctured}
+Let $n\geq2$, let $V\subset U$ be open and connected and let
+$F$ be a joint solution on
+$V^2\setminus\diag$. If $g_1$ and $g_2$ are not proportional at some point of $V$,
+then $F$ extends as a joint solution to $V^2$.
+\end{proposition}
+\begin{proof}
+Take $p$ where the metrics are not proportional. Choose
+$0\ne\xi\in T_p^*U$ such that $b_j=g_j^{-1}\xi/|\xi|_{g_j}^2$
+are distinct. Otherwise $g_2^{-1}g_1$ preserves every line.
+In coordinates centered at $p$ regard $\xi$ as a linear form,
+choose a linear form $\ell$ with $\ell(b_1-b_2)>0$ and set
+\[
+ \phi(x)=\xi(x)+L\,\xi(x)\ell(x),\qquad \rho(x,y)=\phi(x)-\phi(y).
+\]
+At $(p,p)$ the pairs in \eqref{mixedtest} are $(b_1,b_2)$ and
+$(v_1,v_2)$ with $\xi(v_j)=0$. Since $\xi(b_j)=1$, the left
+hand side is $2L\ell(b_1-b_2)+O(1)$ uniformly in the $v_j$.
+For large $L$, Proposition~\ref{prop_germ} continues $F$ from
+$\rho>0$ through $(p,p)$. This extension agrees with $F$ by
+unique continuation on a smaller connected punctured product.
+
+We now propagate this extension along the diagonal. Let $B\Subset V$
+be any sufficiently small ball containing a point $p$ where
+the extension is known. For each $x\in B$ solve the Dirichlet
+problem for $L_2$ in $B$ with boundary value $F(x,\cdot)$.
+The solution depends smoothly on $x$ and is annihilated by
+$L_{1,x}$ by uniqueness. For $x$ near $p$ the known extension
+fills the only missing point $y=x$ of $F(x,\cdot)$ in $B$.
+Dirichlet uniqueness thus gives equality for these $x$, and
+unique continuation gives equality on $B^2\setminus\diag$.
+The set of points admitting an extension is open and also closed
+in $V$, since any sufficiently small ball about a limit point
+contains such a point. This proves the assertion.
+\end{proof}
+
+\section{Two facts about jets}\label{app_jets}
+
+\subsection{Point evaluations}
+We adapt the argument of \cite[Lemma~2.3]{OAI} and
+\cite[Lemma~2.3]{OAIunit} to nonsymmetric operators and include
+boundary jets. Let $(N,g)$ be
+a smooth compact connected Riemannian manifold of dimension at
+least two with smooth nonempty boundary. Let $L=-\Delta_g+Z+Q$
+have smooth complex coefficients of lower order, with $Z$ a
+vector field acting by $Zu=du(Z)$. Assume that the
+Dirichlet realization is invertible, with inverse $R$. Let
+$E_0\Subset N^\circ$ be a nonempty open set and set
+$u^f=Rf$ for $f\in C_c^\infty(E_0;\C)$. Write $\nu$ for the
+exterior unit normal and $d_{\p N}$ for the tangential differential.
+
+\begin{lemma}\label{lem_evaluation}
+The first jets $(u^f,du^f)$ at finitely many distinct interior
+points and the tangential jets $(\p_\nu u^f,d_{\p N}(\p_\nu u^f))$
+at finitely many distinct boundary points can be prescribed
+simultaneously.
+\end{lemma}
+\begin{proof}
+Let $T$ be a linear form in these jets annihilating all $u^f$.
+For $F\in C^\infty(N)$ set $w(F)=T(RF)$. By elliptic regularity
+$w$ has finite order. It vanishes in $E_0$ and satisfies
+$L^\top w=T$ in $N^\circ$, since
+$\langle L^\top w,\varphi\rangle=w(L\varphi)=T(\varphi)$ for
+$\varphi\in C_c^\infty(N^\circ)$.
+Off the selected interior points, $w$ is smooth by elliptic
+regularity and vanishes by connectedness and unique continuation.
+At each selected interior
+point $L^\top$ raises the order of a nonzero point distribution
+by two, as it multiplies its leading
+polynomial by the principal symbol. Thus $w$ and $T$ are supported
+on $\p N$.
+
+By a cutoff in a shrinking collar, $w$ annihilates functions
+vanishing to sufficiently high order on $\p N$. For any smooth
+$h$ on $\p N$ choose $v$ with $v|_{\p N}=0$, $\p_\nu v=h$ and
+$Lv$ vanishing to that order. Indeed the equation determines
+successively the normal derivatives in a finite Taylor polynomial.
+Then $T(v)=w(Lv)=0$. Varying $h$ gives $T=0$.
+\end{proof}
+
+\subsection{The conformal Killing equation}
+The following elementary consequence of the conformal Killing
+equation is used in Sections~\ref{sec_diagonal} and \ref{sec_tensor}.
+We recall the calculation in \cite[Lemma~6.5]{OAIunit}. For
+a vector field $Z$ let
+$\mathcal K_g Z=\mathcal L_Zg-\frac2n(\Div_gZ)g$.
+
+\begin{lemma}\label{lem_cubic}
+Let $n\geq3$. At each point the map taking the third derivatives
+of $Z$ to the principal part of the second derivatives of
+$\mathcal K_g Z$ is injective. In particular, on relatively
+compact coordinate patches we have
+\[
+      |\p^3 Z|\leq C\big(|\p^2\mathcal K_g Z|+|j^2 Z|\big).
+\]
+\end{lemma}
+\begin{proof}
+Choose coordinates in which $g$ is Euclidean at the point.
+The principal part is obtained by freezing the metric there.
+It suffices to consider a vector field $Z$ whose components
+are homogeneous cubic polynomials and which satisfies
+$\p_i Z_j+\p_j Z_i=2\vartheta\delta_{ij}$, where
+$\vartheta=\Div Z/n$ and $\delta_{ij}$ are the components
+of the Euclidean metric used to lower indices. Differentiating
+and permuting indices
+gives
+\[
+ \p_{ij}Z_k=\delta_{ik}\p_j\vartheta+\delta_{jk}\p_i\vartheta
+                -\delta_{ij}\p_k\vartheta .
+\]
+Taking the divergence in $k$ gives
+$(n-2)\p_{ij}\vartheta+\delta_{ij}\Delta\vartheta=0$. Taking the trace gives
+$\Delta\vartheta=0$. Thus $\vartheta=0$ and $Z=0$ by homogeneity. The argument
+applies to complex fields by linearity.
+The estimate follows by finite dimensionality and compactness.
+\end{proof}
+
+\medskip
+\pdfbookmark[1]{Acknowledgements}{acknowledgements}
+\noindent\textbf{Acknowledgements.}\enspace
+C.I.C. was supported by the National Science and Technology Council
+of Taiwan, grant~\mbox{113-2115-M-A49-018-MY3}.
+The research of K.K. is partially supported by the National
+Science Foundation (DMS~2408793). The research of G.U. is
+partially supported by the National Science Foundation.
+
+
+
+
+
+
+\medskip
+\pdfbookmark[1]{AI use declaration}{aideclaration}
+\noindent\textbf{AI use declaration.}\enspace
+Building on the approach of \cite{OAI,OAIunit}, the authors
+proposed replacing the transfer density estimate by a
+direct $L^2$ estimate for the mixed Green kernel based on
+the convexity of the distance function and treating the
+nonlinear problem and the two linearized problems by means
+of a single local theorem.
+In the course of discussions with the authors and under
+their guidance, ChatGPT (OpenAI) helped work out the details
+of the arguments and assisted with the preparation of the
+manuscript. The authors take full responsibility for the
+mathematical arguments and the final text.
+
+
+
+\raggedbottom
+\begingroup
+\raggedright
+\renewcommand{\baselinestretch}{1.0}\selectfont
+\begin{thebibliography}{99}
+
+\bibitem{Bha}
+S.~Bhattacharyya, \emph{An inverse problem for the magnetic
+Schr\"odinger operator on Riemannian manifolds from partial boundary
+data}, Inverse Probl. Imaging \textbf{12} (2018), 801--830.
+\href{https://doi.org/10.3934/ipi.2018034}{\nolinkurl{doi:10.3934/ipi.2018034}}.
+
+\bibitem{Bukh}
+A.~L.~Bukhgeim, \emph{Recovering a potential from Cauchy data in
+the two-dimensional case}, J. Inverse Ill-Posed Probl.
+\textbf{16} (2008), 19--33.
+\href{https://doi.org/10.1515/jiip.2008.002}{\nolinkurl{doi:10.1515/jiip.2008.002}}.
+
+\bibitem{BU}
+A.~L.~Bukhgeim and G.~Uhlmann, \emph{Recovering a potential from
+partial Cauchy data}, Comm. Partial Differential Equations
+\textbf{27} (2002), 653--668.
+\href{https://doi.org/10.1081/PDE-120002868}{\nolinkurl{doi:10.1081/PDE-120002868}}.
+
+\bibitem{BLU}
+L.~Busch, T.~Liimatainen and G.~Uhlmann, \emph{Density of products
+of solutions and the linearized Calder\'on problem in an analytic
+background},
+\href{https://arxiv.org/abs/2610.19288}{arXiv:2610.19288}, 2026.
+
+\bibitem{Calderon}
+A.~P.~Calder\'on, \emph{On an inverse boundary value problem},
+Seminar on Numerical Analysis and its Applications to Continuum
+Physics, Sociedade Brasileira de Matem\'atica, Rio de Janeiro,
+1980, 65--73.
+
+\bibitem{CF}
+C.~I.~C\^arstea and A.~Feizmohammadi, \emph{A density property for tensor
+products of gradients of harmonic functions and applications},
+J. Funct. Anal. \textbf{284} (2023), 109740.
+\href{https://doi.org/10.1016/j.jfa.2022.109740}{\nolinkurl{doi:10.1016/j.jfa.2022.109740}}.
+
+\bibitem{CLLT}
+C.~I.~C\^arstea, T.~Liimatainen, Y.-H.~Lin and W.~Trad,
+\emph{The conformal Poisson embedding method for the anisotropic
+Calder\'on problem with a potential},
+\href{https://arxiv.org/abs/2610.13592}{arXiv:2610.13592}, 2026.
+
+\bibitem{CO}
+C.~I.~C\^arstea and L.~Oksanen, \emph{Formal proof of an anisotropic
+Calder\'on uniqueness theorem},
+\href{https://arxiv.org/abs/2611.10537v2}{arXiv:2611.10537v2}, 2026.
+
+\bibitem{CW}
+C.~I.~C\^arstea and J.-N.~Wang, \emph{Uniqueness for the inverse
+Schr\"odinger problem in the plane with $L^p$ potentials, $p>1$},
+\href{https://arxiv.org/abs/2609.28046}{arXiv:2609.28046}, 2026.
+
+\bibitem{Cekic}
+M.~Ceki\'c, \emph{Calder\'on problem for Yang--Mills connections},
+J. Spectr. Theory \textbf{10} (2020), 463--513.
+\href{https://doi.org/10.4171/JST/302}{\nolinkurl{doi:10.4171/JST/302}}.
+
+\bibitem{CKSU}
+M.~Ceki\'c, K.~Krupchyk, S.~K.~Sahoo and G.~Uhlmann,
+\emph{The anisotropic Calder\'on problem for Riemannian metrics
+at high fixed frequency},
+\href{https://arxiv.org/abs/2610.01280}{arXiv:2610.01280}, 2026.
+
+\bibitem{DS}
+N.~S.~Dairbekov and V.~A.~Sharafutdinov, \emph{On conformal
+Killing symmetric tensor fields on Riemannian manifolds},
+Siberian Adv. Math. \textbf{21} (2011), 1--41.
+\href{https://doi.org/10.3103/S1055134411010019}{\nolinkurl{doi:10.3103/S1055134411010019}}.
+
+\bibitem{DKS}
+D.~Dos Santos Ferreira, C.~E.~Kenig and M.~Salo, \emph{Determining
+an unbounded potential from Cauchy data in admissible geometries},
+Comm. Partial Differential Equations \textbf{38} (2013), 50--68.
+\href{https://doi.org/10.1080/03605302.2012.736911}{\nolinkurl{doi:10.1080/03605302.2012.736911}}.
+
+\bibitem{DKSU}
+D.~Dos Santos Ferreira, C.~E.~Kenig, M.~Salo and G.~Uhlmann,
+\emph{Limiting Carleman weights and anisotropic inverse problems},
+Invent. Math. \textbf{178} (2009), 119--171.
+\href{https://doi.org/10.1007/s00222-009-0196-4}{\nolinkurl{doi:10.1007/s00222-009-0196-4}}.
+
+\bibitem{DKSjUmag}
+D.~Dos Santos Ferreira, C.~E.~Kenig, J.~Sj\"ostrand and G.~Uhlmann,
+\emph{Determining a magnetic Schr\"odinger operator from partial
+Cauchy data}, Comm. Math. Phys. \textbf{271} (2007), 467--488.
+\href{https://doi.org/10.1007/s00220-006-0151-9}{\nolinkurl{doi:10.1007/s00220-006-0151-9}}.
+
+\bibitem{DKSjU}
+D.~Dos Santos Ferreira, C.~E.~Kenig, J.~Sj\"ostrand and G.~Uhlmann,
+\emph{On the linearized local Calder\'on problem},
+Math. Res. Lett. \textbf{16} (2009), 955--970.
+\href{https://doi.org/10.4310/MRL.2009.v16.n6.a4}{\nolinkurl{doi:10.4310/MRL.2009.v16.n6.a4}}.
+
+\bibitem{DKLLS}
+D.~Dos Santos Ferreira, Y.~Kurylev, M.~Lassas, T.~Liimatainen and
+M.~Salo, \emph{The linearized Calder\'on problem in transversally
+anisotropic geometries}, Int. Math. Res. Not. IMRN (2020),
+8729--8765.
+\href{https://doi.org/10.1093/imrn/rny234}{\nolinkurl{doi:10.1093/imrn/rny234}}.
+
+\bibitem{DKLS}
+D.~Dos Santos Ferreira, Y.~Kurylev, M.~Lassas and M.~Salo,
+\emph{The Calder\'on problem in transversally anisotropic geometries},
+J. Eur. Math. Soc. \textbf{18} (2016), 2579--2626.
+\href{https://doi.org/10.4171/JEMS/649}{\nolinkurl{doi:10.4171/JEMS/649}}.
+
+\bibitem{Fei}
+A.~Feizmohammadi, \emph{The planar Calder\'on problem for $L^p$
+potentials},
+\href{https://arxiv.org/abs/2609.28047}{arXiv:2609.28047}, 2026.
+
+\bibitem{GK}
+R.~Gabdurakhmanov and G.~Kokarev, \emph{On Calder\'on's problem
+for the connection Laplacian}, Proc. Roy. Soc. Edinburgh Sect. A
+\textbf{155} (2025), 1087--1112.
+\href{https://doi.org/10.1017/prm.2023.127}{\nolinkurl{doi:10.1017/prm.2023.127}}.
+
+\bibitem{GW}
+M.~Gr\"uter and K.-O.~Widman, \emph{The Green function for uniformly
+elliptic equations}, Manuscripta Math. \textbf{37} (1982), 303--342.
+\href{https://doi.org/10.1007/BF01166225}{\nolinkurl{doi:10.1007/BF01166225}}.
+
+\bibitem{GST}
+C.~Guillarmou, M.~Salo and L.~Tzou, \emph{The linearized
+Calder\'on problem on complex manifolds}, Acta Math. Sin.
+(Engl. Ser.) \textbf{35} (2019), 1043--1056.
+\href{https://doi.org/10.1007/s10114-019-8129-7}{\nolinkurl{doi:10.1007/s10114-019-8129-7}}.
+
+\bibitem{GT}
+C.~Guillarmou and L.~Tzou, \emph{Calder\'on inverse problem with
+partial data on Riemann surfaces}, Duke Math. J. \textbf{158}
+(2011), 83--120.
+\href{https://doi.org/10.1215/00127094-1276310}{\nolinkurl{doi:10.1215/00127094-1276310}}.
+
+\bibitem{GTmag}
+C.~Guillarmou and L.~Tzou, \emph{Identification of a connection
+from Cauchy data on a Riemann surface with boundary}, Geom.
+Funct. Anal. \textbf{21} (2011), 393--418.
+\href{https://doi.org/10.1007/s00039-011-0110-2}{\nolinkurl{doi:10.1007/s00039-011-0110-2}}.
+
+\bibitem{IUY}
+O.~Yu.~Imanuvilov, G.~Uhlmann and M.~Yamamoto, \emph{The
+Calder\'on problem with partial data in two dimensions},
+J. Amer. Math. Soc. \textbf{23} (2010), 655--691.
+\href{https://doi.org/10.1090/S0894-0347-10-00656-9}{\nolinkurl{doi:10.1090/S0894-0347-10-00656-9}}.
+
+\bibitem{Isa}
+V.~Isakov, \emph{On uniqueness in the inverse conductivity problem
+with local data}, Inverse Probl. Imaging \textbf{1} (2007), 95--105.
+\href{https://doi.org/10.3934/ipi.2007.1.95}{\nolinkurl{doi:10.3934/ipi.2007.1.95}}.
+
+\bibitem{KS}
+C.~E.~Kenig and M.~Salo, \emph{The Calder\'on problem with partial
+data on manifolds and applications}, Anal. PDE \textbf{6} (2013),
+2003--2048.
+\href{https://doi.org/10.2140/apde.2013.6.2003}{\nolinkurl{doi:10.2140/apde.2013.6.2003}}.
+
+\bibitem{KSU}
+C.~E.~Kenig, J.~Sj\"ostrand and G.~Uhlmann, \emph{The Calder\'on
+problem with partial data}, Ann. of Math. (2) \textbf{165} (2007),
+567--591.
+\href{https://doi.org/10.4007/annals.2007.165.567}{\nolinkurl{doi:10.4007/annals.2007.165.567}}.
+
+\bibitem{KLS}
+K.~Krupchyk, T.~Liimatainen and M.~Salo, \emph{Linearized
+Calder\'on problem and exponentially accurate quasimodes for
+analytic manifolds}, Adv. Math. \textbf{403} (2022), 108362.
+\href{https://doi.org/10.1016/j.aim.2022.108362}{\nolinkurl{doi:10.1016/j.aim.2022.108362}}.
+
+\bibitem{KUmag}
+K.~Krupchyk and G.~Uhlmann, \emph{Uniqueness in an inverse boundary
+problem for a magnetic Schr\"odinger operator with a bounded
+magnetic potential}, Comm. Math. Phys. \textbf{327} (2014), 993--1009.
+\href{https://doi.org/10.1007/s00220-014-1942-z}{\nolinkurl{doi:10.1007/s00220-014-1942-z}}.
+
+\bibitem{KUcta}
+K.~Krupchyk and G.~Uhlmann, \emph{Inverse problems for magnetic
+Schr\"odinger operators in transversally anisotropic geometries},
+Comm. Math. Phys. \textbf{361} (2018), 525--582.
+\href{https://doi.org/10.1007/s00220-018-3182-0}{\nolinkurl{doi:10.1007/s00220-018-3182-0}}.
+
+\bibitem{KU}
+K.~Krupchyk and G.~Uhlmann, \emph{Partial data inverse problems for
+semilinear elliptic equations with gradient nonlinearities},
+Math. Res. Lett. \textbf{27} (2020), 1801--1824.
+\href{https://doi.org/10.4310/MRL.2020.v27.n6.a10}{\nolinkurl{doi:10.4310/MRL.2020.v27.n6.a10}}.
+
+\bibitem{LL}
+M.~Lassas and T.~Liimatainen, \emph{Conformal harmonic coordinates},
+Comm. Anal. Geom. \textbf{31} (2023), 2101--2155.
+\href{https://doi.org/10.4310/CAG.2023.v31.n8.a8}{\nolinkurl{doi:10.4310/CAG.2023.v31.n8.a8}}.
+
+\bibitem{LLS}
+M.~Lassas, T.~Liimatainen and M.~Salo, \emph{The Poisson embedding
+approach to the Calder\'on problem}, Math. Ann. \textbf{377} (2020),
+19--67.
+\href{https://doi.org/10.1007/s00208-019-01818-3}{\nolinkurl{doi:10.1007/s00208-019-01818-3}}.
+
+\bibitem{LLSconf}
+M.~Lassas, T.~Liimatainen and M.~Salo, \emph{The Calder\'on
+problem for the conformal Laplacian}, Comm. Anal. Geom.
+\textbf{30} (2022), 1121--1184.
+\href{https://doi.org/10.4310/CAG.2022.v30.n5.a6}{\nolinkurl{doi:10.4310/CAG.2022.v30.n5.a6}}.
+
+\bibitem{LaU}
+M.~Lassas and G.~Uhlmann, \emph{On determining a Riemannian manifold
+from the Dirichlet-to-Neumann map}, Ann. Sci. \'Ecole Norm. Sup. (4)
+\textbf{34} (2001), 771--787.
+\href{https://doi.org/10.1016/S0012-9593(01)01076-X}{\nolinkurl{doi:10.1016/S0012-9593(01)01076-X}}.
+
+\bibitem{LU}
+J.~M.~Lee and G.~Uhlmann, \emph{Determining anisotropic real-analytic
+conductivities by boundary measurements}, Comm. Pure Appl. Math.
+\textbf{42} (1989), 1097--1112.
+\href{https://doi.org/10.1002/cpa.3160420804}{\nolinkurl{doi:10.1002/cpa.3160420804}}.
+
+\bibitem{LS}
+T.~Liimatainen and M.~Salo, \emph{Applications of the
+Stone--Weierstrass theorem in the Calder\'on problem},
+Ann. Fenn. Math. \textbf{49} (2024), 583--600.
+\href{https://doi.org/10.54330/afm.148911}{\nolinkurl{doi:10.54330/afm.148911}}.
+
+\bibitem{Lin}
+Y.-H.~Lin, \emph{The anisotropic Calder\'on problem: rigidity
+near the Euclidean metric},
+\href{https://arxiv.org/abs/2609.17261}{arXiv:2609.17261}, 2026.
+
+\bibitem{MS}
+S.~Mu\~noz-Thon and P.~Stefanov, \emph{Local rigidity of conformally
+Euclidean metrics for the anisotropic Calder\'on problem},
+\href{https://arxiv.org/abs/2609.13400}{arXiv:2609.13400}, 2026.
+
+\bibitem{MSH}
+S.~Mu\~noz-Thon and P.~Stefanov, \emph{Local rigidity of conformally
+Euclidean metrics for the anisotropic Helmholtz equation at fixed energy},
+\href{https://arxiv.org/abs/2610.25314}{arXiv:2610.25314}, 2026.
+
+\bibitem{OAI}
+OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Smooth-Anisotropic-Uniqueness-in-the-Calderon-Problem-from-One-Boundary-Patch-September-24-2026/paper.pdf}{\emph{Smooth anisotropic uniqueness in the Calder\'on problem
+from one boundary patch}}, preprint dated September 24, 2026.
+
+\bibitem{OAIunit}
+OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Determination-of-a-metric-and-a-unitary-connection-from-one-boundary-patch-October-5-2026/paper.pdf}{\emph{Determination of a metric and a unitary connection
+from one boundary patch}}, preprint dated October 5, 2026.
+
+\bibitem{Sel}
+S.~Selim, \emph{Partial data inverse problems for magnetic
+Schr\"odinger operators with potentials of low regularity},
+SIAM J. Math. Anal. \textbf{56} (2024), 4594--4622.
+\href{https://doi.org/10.1137/22M1530707}{\nolinkurl{doi:10.1137/22M1530707}}.
+
+\bibitem{SY}
+S.~Selim and L.~Yan, \emph{Partial data inverse problems for
+magnetic Schr\"odinger operators on conformally transversally
+anisotropic manifolds}, Asymptot. Anal. \textbf{140} (2024), 25--36.
+\href{https://doi.org/10.3233/ASY-241909}{\nolinkurl{doi:10.3233/ASY-241909}}.
+
+\bibitem{Sha}
+V.~Sharafutdinov, \emph{Linearized inverse problem for the
+Dirichlet-to-Neumann map on differential forms}, Bull. Sci. Math.
+\textbf{133} (2009), 419--444.
+\href{https://doi.org/10.1016/j.bulsci.2008.07.001}{\nolinkurl{doi:10.1016/j.bulsci.2008.07.001}}.
+
+\bibitem{Sic}
+J.~Siciak, \emph{Analyticity and separate analyticity of functions
+defined on lower dimensional subsets of $\C^n$},
+Zeszyty Nauk. Uniw. Jagiello\'n. Prace Mat. \textbf{13} (1969), 53--70.
+
+\bibitem{SjU}
+J.~Sj\"ostrand and G.~Uhlmann, \emph{Local analytic regularity
+in the linearized Calder\'on problem}, Anal. PDE \textbf{9}
+(2016), 515--544.
+\href{https://doi.org/10.2140/apde.2016.9.515}{\nolinkurl{doi:10.2140/apde.2016.9.515}}.
+
+\bibitem{SU}
+J.~Sylvester and G.~Uhlmann, \emph{A global uniqueness theorem for
+an inverse boundary value problem}, Ann. of Math. (2) \textbf{125}
+(1987), 153--169.
+\href{https://doi.org/10.2307/1971291}{\nolinkurl{doi:10.2307/1971291}}.
+
+\bibitem{Tzou}
+L.~Tzou, \emph{The reflection principle and Calder\'on problems
+with partial data}, Math. Ann. \textbf{369} (2017), 913--956.
+\href{https://doi.org/10.1007/s00208-017-1525-3}{\nolinkurl{doi:10.1007/s00208-017-1525-3}}.
+
+\bibitem{TzouLp}
+L.~Tzou, \emph{Partial data Calder\'on problems for $L^{n/2}$
+potentials on admissible manifolds},
+\href{https://arxiv.org/abs/1805.09161}{arXiv:1805.09161}, 2018.
+
+\bibitem{Zer}
+A.~Z\'eriahi, \emph{Bases communes dans certains espaces de fonctions
+harmoniques et fonctions s\'epar\'ement harmoniques sur certains ensembles de
+$\mathbb C^n$}, Ann. Fac. Sci. Toulouse Math. (5) \textbf{4} (1982),
+75--102.
+\href{https://doi.org/10.5802/afst.575}{\nolinkurl{doi:10.5802/afst.575}}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

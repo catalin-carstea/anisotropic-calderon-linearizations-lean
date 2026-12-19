@@ -1,0 +1,13 @@
+.lake/
+*.olean
+*.olean.private
+*.olean.server
+*.ir
+*.ir.sig
+__pycache__/
+*.log
+manuscript/*.aux
+manuscript/*.out
+manuscript/*.synctex.gz
+manuscript/*.fls
+manuscript/*.fdb_latexmk

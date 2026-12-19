@@ -1,0 +1,25 @@
+name = "anisotropic_calderon_linearizations_lean"
+version = "0.1.0"
+defaultTargets = ["Consumer"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "38eb8b2de5379f07b2aea8747ab644d8f6f3aef9"
+
+[[lean_lib]]
+name = "Proof"
+roots = []
+globs = ["Proof.LocalCalderon.*"]
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Consumer"

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript and acknowledge the upstream Lean work listed in the third-party notices."
+title: "The anisotropic Calderón problem and its linearizations in Lean"
+type: software
+version: "0.1.0"
+license: BSD-3-Clause
+authors:
+  - family-names: "Cârstea"
+    given-names: "Cătălin I."
+preferred-citation:
+  type: unpublished
+  title: "The anisotropic Calderón problem and its linearizations from local boundary measurements"
+  year: 2026
+  authors:
+    - family-names: "Cârstea"
+      given-names: "Cătălin I."
+    - family-names: "Feizmohammadi"
+      given-names: "Ali"
+    - family-names: "Krupchyk"
+      given-names: "Katya"
+    - family-names: "Uhlmann"
+      given-names: "Gunther"
