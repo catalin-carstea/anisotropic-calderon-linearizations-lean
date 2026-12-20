@@ -20,7 +20,9 @@ This repository formalizes Theorems 1.1, 1.3 and 1.5 of [*The anisotropic Calder
 
 Import `MathlibOnly.Statements` to inspect the three theorem types. The statement modules depend on Mathlib alone. The repository defines `WeakPartial` directly through an integration-by-parts identity using Mathlib's smooth test functions, directional derivative, and Bochner integral. The local square-integrability condition applies up to the chart boundary. The other paper-specific definitions are also in the repository. [Theorem types](MathlibOnly/Statements.lean) · [Weak partial derivative](MathlibOnly/Geometry.lean#L86) · [Magnetic Cauchy data](MathlibOnly/Magnetic.lean) · [Weak metric gauge](MathlibOnly/Tensor.lean)
 
-Import `MathlibOnly.Results` to use the proved theorems. The proof wrappers use the pinned Tau Ceti dependency and Lean-checked equivalences to apply the original proofs. The review record documents the independent comparison of the new definitions with the manuscript and the original statements. [Proof wrappers](MathlibOnly/Results.lean) · [Equivalence proofs](MathlibOnly/Equivalence.lean) · [Semantic reviews](docs/STATEMENT_REVIEW.md)
+Import [`Solution`](Solution.lean) for the three proofs in the
+`LocalCalderon.MathlibOnly` namespace. The proofs also use the pinned Tau Ceti
+library.
 
 ## Manuscript and proofs
 

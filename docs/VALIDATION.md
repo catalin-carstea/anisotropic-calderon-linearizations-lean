@@ -20,16 +20,12 @@ mkdir "$statement_objects/MathlibOnly"
 )
 ```
 
-The independent readers checked this interface against the manuscript and the original mathematical definitions. [Semantic review record](STATEMENT_REVIEW.md)
-
 ## Check the proofs
 
-From this repository, `lake env lean Check.lean` after `lake build` prints the axioms of the original results and consumers and the Mathlib-only results, consumers and selected equivalences. Each uses only the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`. Tau Ceti is needed for the original proofs and for proving equivalence of the two weak derivative definitions. [Axiom audit](../Check.lean) · [Equivalence proofs](../MathlibOnly/Equivalence.lean)
+From the repository root, run `lake build` and `lake env lean Check.lean`.
+The check requires each of the three theorem proofs to use only
+`propext`, `Classical.choice`, and `Quot.sound`. The examples compile in the
+default build. The theorem statements were independently read against the
+manuscript. [Axiom check](../Check.lean) · [Examples](../MathlibOnly/Consumer.lean)
 
-## Original Leanflow release
-
-Leanflow release 2497 covers Theorems 1.1, 1.3 and 1.5 and their frozen applications. The released proof files and `Consumer.lean` retain their checked bytes. The provenance record gives the contract, check and original source hashes. [Provenance](provenance/leanflow-release.json)
-
-The verification receipt records the isolated Lean 4.37.0 rebuild, comparison with the frozen declarations, and fresh kernel replay. The independent proof reading passed, and the commissioner ratified the checked proofs. [Verification receipt](provenance/verification.json)
-
-To verify the packaged files on Linux, run `sha256sum --quiet -c SHA256SUMS` at the repository root.
+Use `sha256sum --quiet -c SHA256SUMS` to verify the packaged files.
